@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The 2^m-Power Cartier Obstruction Tower, Higher-Dimensional and Higher-Genus Curved q-de Rham Classification, and Mod-2^m Operadic Rigidity at p = 2"
+authors:
+  - family-names: Kallman
+    given-names: Benjamin Banker
+version: 0.6
+date-released: 2026-12-26
