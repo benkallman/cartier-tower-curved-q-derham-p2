@@ -1,0 +1,977 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\newcommand{\llbracket}{[\![}
+\newcommand{\rrbracket}{]\!]}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\fil}{\operatorname{fil}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Map}{\operatorname{Map}}
+\newcommand{\Equiv}{\operatorname{Equiv}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\THH}{\operatorname{THH}}
+\newcommand{\HH}{\operatorname{HH}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Barc}{\operatorname{Bar}}
+\newcommand{\Int}{\operatorname{Int}}
+\newcommand{\ku}{\mathrm{ku}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\qHdg}{\mathrm{qHdg}}
+\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\DAlg}{\mathrm{DAlg}}
+\newcommand{\GrDAlg}{\mathrm{GrDAlg}}
+\newcommand{\FilDAlg}{\mathrm{FilDAlg}}
+\newcommand{\FilAlg}{\mathrm{FilAlg}}
+\newcommand{\Alg}{\mathrm{Alg}}
+\newcommand{\CAlg}{\mathrm{CAlg}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\divr}{div}
+
+\title[The $2^m$-power Cartier tower and higher-dimensional curved $q$-de Rham classification]{The $2^m$-Power Cartier Obstruction Tower, Higher-Dimensional and Higher-Genus Curved $q$-de Rham Classification, and Mod-$2^m$ Operadic Rigidity at $p = 2$}
+
+\author{Benjamin Banker Kallman}
+\address{Independent researcher}
+\email{0x888.art@gmail.com}
+
+\date{December 26, 2026}
+\thanks{Version 0.7. Continues Paper~2~\cite{Paper2} (v1.3). Status update only: Frontier~(1), un-augmented $\E_2$ Statement~B, is closed in Paper~2 v1.3 under $\mathrm{R1\text{-}alg}$ for the corrected $q$-PD object; Frontiers~(2)--(3) stay open. No theorem of v0.6 is changed.}
+
+\subjclass[2020]{Primary 14F30; Secondary 13A35, 14H52, 18M70, 55P43, 55S12}
+\keywords{$q$-de Rham cohomology, $q$-Hodge filtration, Cartier operator, Artin--Schreier hypersurfaces, elliptic curves, operadic rigidity, Mahler polynomials, $p=2$}
+
+\emergencystretch=3em
+
+\begin{document}
+
+\begin{abstract}
+Paper~2~\cite{Paper2} established a mod-$2$ versus mod-$4$ operadic rigidity dichotomy on a single two-dimensional smooth curved $\Z_2$-surface $S_{\mathrm{curved}}$ and isolated four open frontiers. In this paper we systematically develop Frontier~(4) across all dimensions $n \ge 1$, all Witt levels $m \ge 1$, and both rational Artin--Schreier hypersurfaces and non-rational higher-genus curves, while recording the algebraic boundary of Frontier~(1) (closed in Paper~2 v1.3 under $\mathrm{R1\text{-}alg}$ for the corrected $q$-PD object) and keeping Frontiers~(2)--(3) explicitly open.
+
+First, we prove an unconditional \textbf{Universal $2^m$-Power Cartier Obstruction Criterion} (Theorem~\ref{thm:2m-cartier}) valid in every relative dimension $n \ge 1$ and at every Witt level $m \ge 1$: for any smooth $\Z_2$-algebra $S$ with connected mod-$2$ reduction $S_0$ and admissible \'etale framings $X, Y$, a mod-$2^m$ lift $F \in \Aut_{\Z/2^m}(S/2^m)$ of $f \in \Aut_{\F_2}(S_0)$ has constant logarithmic Jacobian $M = (m_{ij}) \in \GL_n(\Z/2^m\Z)$ on its localized ring $T_m(F)$ only if every ratio $f(x_j)\prod_{i=1}^n y_i^{-\tilde{m}_{ij}}$ lies in $(K^\times)^{2^m}$ (and in $(T_m(F)_0^\times)^{2^m}$); conversely, if $F(x_j) \equiv h_j^{2^m}\prod_{i=1}^n y_i^{\tilde{m}_{ij}} \pmod{2^m}$ in $T_m(F)$ for units $h_j$, then $J_{\log}^{(m)}(F)$ is constant. At $m = 3$ (mod $8$), we exhibit the explicit iterated Cartier mechanism ($C(b\,\dd b) = \dd b$, $C^2(b\,\dd b) = 0$).
+
+Second, we construct an explicit two-parameter family of smooth curved Artin--Schreier $\Z_2$-schemes $S^{(n,k)}$ ($n \ge 2$, $k \ge 1$, with $2$-adic completion $\widehat{S}^{(n,k)}$) realizing every dimension and every Witt level (Theorem~\ref{thm:snk}): $\widehat{S}^{(n,k)}$ admits an exact $\Z_2$-automorphism $F_{n,k}$ with constant log-Jacobian modulo $2^m$ for all $1 \le m \le k$, exact toric Frobenius valuation $k + 1$, yet \emph{zero} automorphisms in $\Aut_{\F_2}(S^{(n,k)}_0)$ admitting a constant-log-Jacobian lift modulo $2^{k+1}$. Proving a general mod-$2^m$ pointwise-to-constant principle (Lemma~\ref{lem:pointwise-const-2m}) and combining it with the evaluation bridge and cochain rigidity yields the full mod-$2^m$ operadic rigidity hierarchy on $\widehat{S}^{(n,k)}$ (Theorem~\ref{thm:rigidity-tower}; its associated-graded and Statement~B parts are conditional on $\mathrm{R1\text{-}alg}$, and the $\E_\infty$ part also on Lurie \emph{DAG~XIII} Theorem~2.6.13). For intermediate levels $k \ge 2$, $1 \le m \le k$ (Theorem~\ref{thm:intermediate-level}), we prove both positive existence results---an all-weights associated-graded equivalence in $\GrDAlg_{(\Z/2^m)[\bar{t}]}$ (under $\mathrm{R1\text{-}alg}$) and a strict filtered cosimplicial PD isomorphism at the Hodge-filtered de Rham specialization $t = 0$---and an exact mod-$(2^k, t^2)$ $q$-PD obstruction at Witt level $2^k$. The strict window at every $1 \le m \le k$ is Theorem~\ref{thm:t-order}; the homotopy-coherent question stays open.
+
+Third, we give the closed-form $(m+1)$-term $2^m$-adic Mahler idempotent $e_0^{(m)}$ ($m \ge 2$) and explicit $W_{k+1}(\F_4)$ witnesses (Theorem~\ref{thm:mahler-2m}); prove a \textbf{complete exact classification} of the failure level $m_{\mathrm{fail}}(Q)$ at which the log-Jacobian of the canonical $\Z_2$-automorphism $F_Q$ on the general Artin--Schreier curved atlas $S_Q$ ceases to be constant (Theorem~\ref{thm:as-atlas}): writing $A = 1 + Q = \sum_\alpha a_\alpha y^\alpha$, we show $m_{\mathrm{fail}}(Q) = \kappa(A) + 2 \le \nu_{\mathrm{nm}}(Q) + 2$ for every $n \ge 2$ and every $Q$ with $\bar{Q} \notin \{0, 1\}$, where $\kappa(A) := \min_{\alpha \neq \alpha_0}(v_2(a_\alpha) + \min_i v_2(\alpha_i - \alpha_{0,i}))$ is independent of the unit-coefficient base exponent $\alpha_0$ and $\nu_{\mathrm{nm}}(Q)$ is the monomial-stripped dyadic index, with $m_{\mathrm{fail}}(Q) = 2 \iff \nu_{\mathrm{nm}}(Q) = 0$ and $m_{\mathrm{fail}}(Q) = \infty \iff 1 + Q = c\,y^\alpha$ is a single monomial; extend the curved classification beyond rational Artin--Schreier hypersurfaces to \textbf{non-rational higher-genus smooth $\Z_2$-curves} $C_g : w^2 + w = t^{2g+1}$ ($g \ge 1$), establishing a sharp $1$-dimensional mod-$2$ versus mod-$4$ operadic rigidity dichotomy on the genus-$1$ elliptic curve $S_E : w^2 + w = t^3$ via an exact order-$3$ translation automorphism and proving the full $\Aut_{\F_2}$ mod-$4$ obstruction for every genus $g \ge 1$ (Theorem~\ref{thm:elliptic-higher-genus}); and record the exact arity-$n$ $\E_2$-augmentation degree table and all-$m$ shuffle non-idempotence at the algebraic boundary of Frontier~(1) (Proposition~\ref{prop:unaug-e2}; Frontier~(1) itself is closed in Paper~2 v1.3, see Section~\ref{sec:unaug-e2}).
+
+Fourth, the all-automorphisms supremum in dimension two is exact (Theorem~\ref{thm:sup-general}): for every $Q \in \Z_2[y]$ with $\bar{Q} \notin \{0,1\}$,
+\[
+  \sup_{f \in \Aut_{\F_2}(S_{Q,0})} m_{\mathrm{fail}}(f) = \nu_{\mathrm{nm}}(Q) + 2,
+\]
+attained by $f_Q$, and infinite if and only if $1+\bar{Q} = y^\beta$ is a monomial. In particular on the mixed charts $A_s = (1+y)^{2^s}(1+2y)$ the canonical level stays $m_{\mathrm{fail}}(Q_s) = 3$ while $\sup_f m_{\mathrm{fail}}(f) = s+2$ for every $s \ge 1$, and for the perturbed monomial $1+Q = y+2y^2$ the supremum is infinite although the canonical level is $3$. The ceiling for $n \ge 3$ stays open. On the pure family, the strict $q$-PD defect has exact $t$-order $2^{k-m+1}-1$ (Theorem~\ref{thm:t-order}): naive strict rescaling over $(\Z/2^m)[t]/(t^d)$ works for $d \le 2^{k-m+1}-1$ and fails for every larger $d$. A homotopy-coherent lift over $(\Z/2^m)\llbracket t\rrbracket$ stays open.
+\end{abstract}
+
+\maketitle
+
+% ============================================================================
+\section{Introduction and Summary of Results}
+\label{sec:intro}
+% ============================================================================
+
+\subsection{Context and separation from Papers~1 and~2}
+In Paper~2~\cite{Paper2}, we introduced the algebraic $q$-PD totalization $F^\star_{\mathrm{alg}}(S, X) := \Tot(q\widehat{D}^\bullet_X)$ of a framed smooth $\Z_2$-algebra $(S, X)$, proved an unnormalized $\sigma$-conjugacy criterion on its mod-$2$ associated graded $G^\star_X$, and exhibited a sharp mod-$2$ versus mod-$4$ operadic rigidity dichotomy on the $2$-adic completion $\widehat{S}_{\mathrm{curved}}$ of the two-dimensional curved Artin--Schreier surface
+\[
+  S_{\mathrm{curved}} \;=\; \bigl(\Z_2[x,y,z]/(z^2+z-xy)\bigr)[(1+2z)^{-1},\,(1+2z+y)^{-1}].
+\]
+On $\widehat{S}_{\mathrm{curved}}$, the framings $X = (x, y)$ and $U = (x+z, y)$ admit an unnormalized all-weights equivalence in $\GrDAlg_{\F_2[\bar{t}]}$ modulo $2$, yet admit \emph{no} unnormalized equivalence modulo $4$ in $\FilAlg_{\E_\infty}((\Z/4)\llbracket t\rrbracket)$ or in $\FilAlg_{\E_2}^{\mathrm{aug}}((\Z/4)\llbracket t\rrbracket)$. The key algebraic engine behind that mod-$4$ obstruction was Paper~2's Proposition~I~\cite[Proposition~5.9]{Paper2}, which showed that constancy of the mod-$4$ logarithmic Jacobian forces the framing ratios to be \emph{fourth powers} in $\Frac(S_0)^\times$.
+
+Paper~2 concluded by isolating four genuine open frontiers:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \textbf{Un-augmented $\E_2$ Statement~B:} removing the augmentation hypothesis from $\FilAlg_{\E_2}^{\mathrm{aug}}$ (Open Problem~5.16 of Paper~2 v1.1.2; \textbf{closed in Paper~2 v1.3}~\cite{Paper2} under $\mathrm{R1\text{-}alg}$ for the corrected $q$-PD object, Theorem~\texttt{thm:e2-unaug} there).
+\item \textbf{$S^1$-equivariant $\E_\infty$-equivalence at $p = 2$:} open in Wagner~\cite[Remark~4.2]{Wku}; Theorem~4.16 of~\cite{Wku} is the printed $\E_1$ comparison, headed ``(Nikolaus, unpublished).''
+\item \textbf{Peer-reviewed completion of $\mathrm{R1\text{-}top}$:} completing the proof sketch of Wagner's Theorem~4.14 (the $p = 2$ extension under Assumption~$3.2(\E_1)$) and the condensed/solid $\TC^-_\blacksquare$ adelic gluing in Theorem~4.27 / Lemma~6.13~\cite{Wku}.
+\item \textbf{General curved classification at $p = 2$:} extending the four-chart atlas and Proposition~I's fourth-power criterion to higher-dimensional and non-rational smooth curved $\Z_2$-schemes and characterizing precisely which framing pairs admit unnormalized mod-$2$ equivalences that fail to lift modulo $4$ (and modulo $2^m$).
+\end{enumerate}
+
+The present paper systematically develops \textbf{Frontier~(4)}---across all dimensions $n \ge 1$, all Witt levels $m \ge 1$, the general Artin--Schreier atlas $S_Q$, and non-rational higher-genus smooth $\Z_2$-curves $C_g$ ($g \ge 1$)---analyzes intermediate-level filtered existence at $2 \le m \le k$, and records the algebraic boundary of \textbf{Frontier~(1)}, closed in Paper~2 v1.3 under $\mathrm{R1\text{-}alg}$ for the corrected $q$-PD object (Section~\ref{sec:unaug-e2}). We make \emph{no} claim to close Frontiers~(2) or~(3); each remains explicitly open. Conditional labels below are unchanged: results stated conditional on $\mathrm{R1\text{-}alg}$ in this paper are not upgraded here, since identifying this paper's totalization with Paper~2 v1.3's corrected object is not checked in v0.7.
+
+\subsection{Explicit separation of proved, conditional, and open statements}
+Following the hinge discipline of Paper~2~\cite[\S1.2]{Paper2}, we work with the algebraic totalization $F^\star_{\mathrm{alg}}(S, X) = \Tot(q\widehat{D}^\bullet_X)$ (using Raksit's filtered derived algebra formalism~\cite{Raksit} and Meyer--Wagner's derived $q$-Hodge realization~\cite{MW}) without assuming the $\TC^-$ identification at $p = 2$. The $S^1$-equivariant $\E_\infty$ comparison remains open in Wagner's Remark~4.2; Theorem~4.16 is the printed $\E_1$ comparison, headed ``(Nikolaus, unpublished).'' Every result in this paper carries an explicit status label:
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Unconditionally proved:} Theorem~\ref{thm:2m-cartier} (Universal $2^m$-power Cartier criterion), Theorem~\ref{thm:snk} (All-dimensions, all-levels family $S^{(n,k)}$), Lemma~\ref{lem:pointwise-const-2m} (Mod-$2^m$ pointwise-to-constant principle), Theorem~\ref{thm:rigidity-tower}(2),(5), Theorem~\ref{thm:intermediate-level}(1),(3) (Hodge-filtered de Rham $t=0$ isomorphism and mod-$(2^k,t^2)$ $q$-PD strict-rescaling obstruction), Theorem~\ref{thm:mahler-2m} ($2^m$-adic Mahler idempotents and $W_{k+1}(\F_4)$ witnesses), Theorem~\ref{thm:as-atlas}(2) (Exact classification $m_{\mathrm{fail}}(Q) = \kappa(1+Q) + 2 \le \nu_{\mathrm{nm}}(Q) + 2$ of the canonical lift's failure level on the general Artin--Schreier atlas $S_Q$, including $m_{\mathrm{fail}}(Q)=2 \iff \nu_{\mathrm{nm}}(Q)=0$ and $m_{\mathrm{fail}}(Q)=\infty \iff 1+Q=c\,y^\alpha$), Theorem~\ref{thm:elliptic-higher-genus}(1),(3) (Exact order-$3$ elliptic automorphism $F_E$ and full $\Aut_{\F_2}$ mod-$4$ obstruction for all genera $g \ge 1$), Proposition~\ref{prop:unaug-e2} (Arity-$n$ $\E_2$ degree table and all-$m$ shuffle non-idempotence), Theorem~\ref{thm:t-order} (strict $t$-order of the intermediate $q$-PD defect and the naive rescaling window), Theorem~\ref{thm:mixed-sup} (all-automorphisms bounds on the mixed charts $A_s = (1+y)^{2^s}(1+2y)$), and Theorem~\ref{thm:sup-general} (exact all-automorphisms supremum $\sup_f m_{\mathrm{fail}}(f) = \nu_{\mathrm{nm}}(Q)+2$ in dimension two, infinite iff $1+\bar{Q}$ is a monomial).
+\item \textbf{Conditional on $\mathrm{R1\text{-}alg}$ (and \emph{DAG~XIII} where noted):} Theorem~\ref{thm:rigidity-tower}(1),(4), Theorem~\ref{thm:intermediate-level}(2), Theorem~\ref{thm:as-atlas}(1), and Theorem~\ref{thm:elliptic-higher-genus}(2) and~(4) (augmented $\E_2$) assume $\mathrm{R1\text{-}alg}$ (no \emph{DAG~XIII}); Theorem~\ref{thm:rigidity-tower}(3) and Theorem~\ref{thm:elliptic-higher-genus}(4) ($\E_\infty$) assume $\mathrm{R1\text{-}alg}$ and Lurie~\cite[Theorem~2.6.13]{DAGXIII}.
+\item \textbf{Explicitly open:} Frontiers~(2) and~(3) (Frontier~(1) closed in Paper~2 v1.3 under $\mathrm{R1\text{-}alg}$, corrected $q$-PD object); homotopy-coherent (non-strict) $q$-deformed filtered existence over $(\Z/2^m)\llbracket t\rrbracket$ at $t \neq 0$ for $k \ge 2$ and $2 \le m \le k$ (Theorem~\ref{thm:t-order} is a strict truncation statement, not a coherent existence theorem); a complete classification of arbitrary higher-dimensional non-rational curved smooth $\Z_2$-schemes beyond $S_Q$ and $C_g$; and the all-automorphisms supremum ceiling for $n \ge 3$ (Theorem~\ref{thm:sup-general} settles $n=2$ for every chart, including perturbed monomials; Section~\ref{sec:open}).
+\end{itemize}
+
+% ============================================================================
+\section{The Universal $2^m$-Power Cartier Obstruction Criterion}
+\label{sec:2m-cartier}
+% ============================================================================
+
+Let $S$ be a smooth $\Z_2$-algebra of relative dimension $n \ge 1$ with connected (hence integral) mod-$2$ reduction $S_0 := S/2$ and fraction field $K := \Frac(S_0)$. Let $\widehat{S} := S^\wedge_2$ be the $2$-adic completion of $S$, so $\widehat{S}/2^m = S/2^m$ for every $m \ge 1$ and $\widehat{S}/2 = S_0$. Let $X = (x_1, \dots, x_n)$ and $Y = (y_1, \dots, y_n)$ be admissible \'etale framings of $S$.
+
+For any integer $m \ge 1$ and any mod-$2^m$ ring automorphism $F \in \Aut_{\Z/2^m}(\widehat{S}/2^m)$ lifting $f := F \bmod 2 \in \Aut_{\F_2}(S_0)$, define the localized ring (following Paper~2~\cite[Definition~5.3]{Paper2})
+\begin{equation}
+\label{eq:TF-def}
+  T_m(F) \;:=\; \bigl(\widehat{S}/2^m\bigr)\bigl[y_1^{-1}, \dots, y_n^{-1},\, F(x_1)^{-1}, \dots, F(x_n)^{-1}\bigr].
+\end{equation}
+Because $S_0$ is a smooth integral domain over $\F_2$ and $y_i, f(x_j)$ are nonzero in $S_0$, $T_m(F)$ is a smooth flat $\Z/2^m\Z$-algebra whose mod-$2$ reduction $T_m(F)_0 := T_m(F)/2 = S_0[y_1^{-1},\dots,y_n^{-1}, f(x_1)^{-1},\dots,f(x_n)^{-1}]$ is a smooth finite-type integral domain over $\F_2$ with $\Frac(T_m(F)_0) = K$. The \emph{mod-$2^m$ logarithmic Jacobian} $J_{\log}^{(m)}(F) \in M_n(T_m(F))$ is uniquely defined by
+\[
+  \dd\log F(x_j) \;=\; \sum_{i=1}^n \bigl(J_{\log}^{(m)}(F)\bigr)_{ij}\,\dd\log y_i
+  \qquad \text{in } \Omega^1_{T_m(F)/(\Z/2^m)}.
+\]
+
+\begin{theorem}[Universal $2^m$-power Cartier obstruction criterion --- PROVED]
+\label{thm:2m-cartier}
+Let $S, X, Y, \widehat{S}, F, f, T_m(F)$ be as above, and let $m \ge 1$ be any integer.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textbf{(Necessity for all $n, m \ge 1$.)} Suppose $J_{\log}^{(m)}(F) = M = (m_{ij}) \in \GL_n(\Z/2^m\Z)$ has constant entries in $\Z/2^m\Z$. Choose any integer lifts $\tilde{m}_{ij} \in \Z$ of $m_{ij}$. Then for every $j = 1, \dots, n$, the mod-$2$ ratio
+\begin{equation}
+\label{eq:lambda-j}
+  \lambda_j \;:=\; f(x_j)\,\prod_{i=1}^n y_i^{-\tilde{m}_{ij}} \;\in\; T_m(F)_0^\times
+\end{equation}
+is a \textbf{$2^m$-th power} in $K^\times$, and in fact $\lambda_j \in \bigl(T_m(F)_0^\times\bigr)^{2^m}$.
+\item \textbf{(Sufficiency / sharpness.)} Conversely, if $F \in \Aut_{\Z/2^m}(\widehat{S}/2^m)$ lifts $f \in \Aut_{\F_2}(S_0)$ and satisfies $F(x_j) \equiv h_j^{2^m}\prod_{i=1}^n y_i^{\tilde{m}_{ij}} \pmod{2^m}$ in $T_m(F)$ for units $h_j \in T_m(F)^\times$, then $J_{\log}^{(m)}(F) = M \in \GL_n(\Z/2^m\Z)$ is constant.
+\item \textbf{(Explicit iterated Cartier witness at $m = 3$.)} For a unit $g \in T_3(F)^\times$ with $\dd\log g \equiv 0 \pmod 8$, writing $g \equiv \tilde{\mu}^4(1 + 2(b^2 + 2c) + 4D) \pmod 8$ gives
+\begin{equation}
+\label{eq:m3-cartier}
+  \dd\log \mu + b\,\dd b + \dd(c + D) \;=\; 0 \qquad \text{in } \Omega^1_K.
+\end{equation}
+Under the characteristic-$2$ Cartier operator $C : Z^1(\Omega^\bullet_K) \to \Omega^1_K$, we have $C(b\,\dd b) = \dd b$ (which is nonzero in general), so a single application of $C$ does not kill the $1$-unit defect; a second application gives $C^2(b\,\dd b) = C(\dd b) = 0$ and $C^2(\dd\log\mu) = \dd\log\mu$, forcing $\dd\log\mu = 0$ and $\bar{g} = \mu^4 \in (K^\times)^8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Fix $j \in \{1, \dots, n\}$ and set $g_j := F(x_j)\prod_{i=1}^n y_i^{-\tilde{m}_{ij}} \in T_m(F)^\times$. By hypothesis,
+\[
+  \dd\log g_j \;=\; \dd\log F(x_j) - \sum_{i=1}^n m_{ij}\,\dd\log y_i \;=\; 0
+  \qquad \text{in } \Omega^1_{T_m(F)/(\Z/2^m)}.
+\]
+Because $g_j \in T_m(F)^\times$, $\dd\log g_j = 0$ is equivalent to $\dd g_j = 0$ in $\Omega^1_{T_m(F)/(\Z/2^m)}$.
+
+Choose a closed point $\mathfrak{m} \subset T_m(F)_0$. Since $T_m(F)_0$ is of finite type over $\F_2$, Zariski's Nullstellensatz implies that the residue field $\kappa(\mathfrak{m}) \cong \F_{2^d}$ is finite, hence perfect. Since $T_m(F)$ is smooth over $\Z/2^m\Z$ of relative dimension $n$, the $\mathfrak{m}$-adic completion $\widehat{T_m(F)}_{\mathfrak{m}}$ is isomorphic as a $\Z/2^m\Z$-algebra to $W_m(\F_{2^d})\llbracket u_1, \dots, u_n\rrbracket$ (by formal smoothness and Cohen's structure theorem), where $u_1, \dots, u_n \in T_m(F)$ lift a regular system of parameters of $(T_m(F)_0)_{\mathfrak{m}}$. Expand the image of $g_j$ in $W_m(\F_{2^d})\llbracket u_1, \dots, u_n\rrbracket$ as
+\[
+  \tilde{g}_j \;=\; \sum_{\alpha \in \Z_{\ge 0}^n} c_\alpha\, u^\alpha, \qquad c_\alpha \in W_m(\F_{2^d}).
+\]
+The condition $\dd g_j = 0$ implies $\partial_{u_i}(\tilde{g}_j) = \sum_\alpha \alpha_i c_\alpha u^{\alpha - e_i} = 0$ for every $i = 1, \dots, n$, hence $\alpha_i c_\alpha = 0$ in $W_m(\F_{2^d})$ for all $\alpha$ and $i$. Because $W_m(\F_{2^d})$ is a local ring whose non-units are precisely $2 W_m(\F_{2^d})$, every term with $c_\alpha \notin 2 W_m(\F_{2^d})$ satisfies $2^m \mid \alpha_i$ for all $i = 1, \dots, n$. Reducing modulo $2$ and using perfection of $\F_{2^d}$ (so every $\bar{c}_{2^m\beta} = a_\beta^{2^m}$) yields
+\[
+  \lambda_j \;=\; \bar{g}_j \;=\; \sum_{\beta \in \Z_{\ge 0}^n} a_\beta^{2^m} u^{2^m\beta}
+  \;\in\; \bigl(\F_{2^d}\llbracket u_1, \dots, u_n\rrbracket\bigr)^{2^m} \;\subset\; \widehat{K}^{2^m},
+\]
+where $\widehat{K} := \Frac(\F_{2^d}\llbracket u_1, \dots, u_n\rrbracket)$.
+
+Because $T_m(F)_0$ is smooth of relative dimension $n$ over the perfect field $\F_2$ and $u_1, \dots, u_n$ is a regular system of parameters at $\mathfrak{m}$, the differentials $\dd u_1, \dots, \dd u_n$ form a basis of $\Omega^1_{K/\F_2}$, so $\{u_1, \dots, u_n\}$ is a $2$-basis of $K$ over $K^2$ and inductively $\{u^\alpha : 0 \le \alpha_i < 2^m\}$ is a basis of $K$ over $K^{2^m}$. These $2^{mn}$ monomials remain linearly independent over $\widehat{K}^{2^m}$: clearing denominators in a relation $\sum_{0 \le \alpha_i < 2^m} f_\alpha^{2^m} u^\alpha = 0$ with $f_\alpha \in \F_{2^d}\llbracket u_1, \dots, u_n\rrbracket$, the supports of the summands $f_\alpha^{2^m} u^\alpha$ lie in pairwise disjoint residue classes modulo $2^m \Z^n$, forcing $f_\alpha = 0$ for all $\alpha$. Expanding $\lambda_j = \sum_{0 \le \alpha_i < 2^m} h_\alpha^{2^m} u^\alpha$ with $h_\alpha \in K$ and comparing with $\lambda_j \in \widehat{K}^{2^m}$ therefore forces $h_\alpha = 0$ for all $\alpha \neq 0$, whence $\lambda_j = h_0^{2^m} \in (K^\times)^{2^m}$. Because $T_m(F)_0$ is smooth over $\F_2$, it is normal, so $h_0^{2^m} \in T_m(F)_0^\times$ implies $h_0 \in T_m(F)_0^\times$.
+
+(2)~If $F(x_j) \equiv h_j^{2^m}\prod_i y_i^{\tilde{m}_{ij}} \pmod{2^m}$ in $T_m(F)$ with $h_j \in T_m(F)^\times$, then $\dd\log(h_j^{2^m}) = 2^m\,\dd\log h_j = 0$ in $\Omega^1_{T_m(F)/(\Z/2^m)}$, so $\dd\log F(x_j) = \sum_i m_{ij}\,\dd\log y_i$.
+
+(3)~If $\dd\log g \equiv 0 \pmod 8$, then by part~(1) at $m = 2$ we have $\bar{g} = \mu^4$, so $g \equiv \tilde{\mu}^4(1 + 2B + 4D) \pmod 8$. Modulo $4$, $\dd\log g \equiv 2\,\dd B \equiv 0$, so $\dd\bar{B} = 0$ (using freeness of $\Omega^1_{T_3(F)/(\Z/8)}$) and $\bar{B} = \bar{b}^2$ by Cartier; writing $B = b^2 + 2c$ gives
+\[
+  \dd\log(1 + 2(b^2+2c) + 4D) \;\equiv\; \frac{4b\,\dd b + 4\,\dd c + 4\,\dd D}{1 + 2b^2} \;\equiv\; 4(b\,\dd b + \dd c + \dd D) \pmod 8.
+\]
+Since $\dd\log(\tilde{\mu}^4) = 4\,\dd\log\tilde{\mu}$ and $\Omega^1_{T_3(F)/(\Z/8)}$ is free over $T_3(F)$, vanishing modulo $8$ yields~\eqref{eq:m3-cartier}. For $b = 0$, $C(b\,\dd b) = 0 = \dd b$ trivially; for $b \neq 0$, $b\,\dd b = b^2\,\dd\log b$ is closed in characteristic $2$, so $p$-semilinearity of $C$ gives $C(b\,\dd b) = b\,\dd\log b = \dd b$ and $C^2(b\,\dd b) = C(\dd b) = 0$, while $C^2(\dd\log\mu) = \dd\log\mu$ and $C(\dd(c+D)) = 0$. Hence $\dd\log\mu = 0$ and $\mu \in (K^\times)^2$, so $\bar{g} = \mu^4 \in (K^\times)^8$.
+\end{proof}
+
+\begin{remark}[Relation to Paper~2's Propositions~H and~I]
+At $m = 1$, Theorem~\ref{thm:2m-cartier}(1) recovers the mod-$2$ square condition; at $m = 2$, it extends Paper~2's fourth-power criterion~\cite[Proposition~5.9]{Paper2} from $S_{\mathrm{curved}}$ to arbitrary smooth $\Z_2$-schemes of any dimension $n \ge 1$; and for $m \ge 3$, it establishes an infinite tower of strictly stronger $2^m$-power obstructions.
+\end{remark}
+
+% ============================================================================
+\section{The All-Dimensions, All-Levels Curved Family $S^{(n,k)}$}
+\label{sec:snk}
+% ============================================================================
+
+We now construct an explicit two-parameter family of smooth curved $\Z_2$-schemes realizing every dimension $n \ge 2$ and every level $k \ge 1$ of the $2^m$-power tower.
+
+For $n \ge 2$ and $k \ge 1$, set
+\[
+  Y \;:=\; y_2 y_3 \cdots y_n, \qquad
+  A_{n,k} \;:=\; (1 + Y)^{2^{k-1}}, \qquad
+  Q_{n,k}(y_2, \dots, y_n) \;:=\; A_{n,k} - 1 \;=\; (1 + Y)^{2^{k-1}} - 1 \;\in\; \Z_2[y_2, \dots, y_n],
+\]
+and define the curved Artin--Schreier $\Z_2$-algebra
+\begin{equation}
+\label{eq:snk-def}
+  \begin{aligned}
+  S^{(n,k)} \;:=\; &\Bigl(\Z_2[x, y_2, \dots, y_n, z] / \bigl(z^2 + z - x\,Q_{n,k}(y)\bigr)\Bigr) \\
+  &\quad \Bigl[(1+2z)^{-1},\, \bigl(1+2z+Q_{n,k}(y)\bigr)^{-1},\, (1+Y)^{-1}\Bigr],
+  \end{aligned}
+\end{equation}
+with framings $X := (x, y_2, \dots, y_n)$ and $U := (u, y_2, \dots, y_n)$ where $u := x + z$, and $2$-adic completion $\widehat{S}^{(n,k)} := (S^{(n,k)})^\wedge_2$ (so $\widehat{S}^{(n,k)}/2^m = S^{(n,k)}/2^m$ and $\widehat{S}^{(n,k)}/2 = S^{(n,k)}_0$, matching the convention of Paper~2~\cite{Paper2}). At $(n, k) = (2, 1)$, $Q_{2,1} = y_2$ and $S^{(2,1)}$ is Paper~2's $S_{\mathrm{curved}}$ localized at $1 + y_2$.
+
+\begin{theorem}[Sharp all-dimensions, all-levels obstruction on $S^{(n,k)}$ --- PROVED]
+\label{thm:snk}
+For every dimension $n \ge 2$ and every integer $k \ge 1$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $S^{(n,k)}$ is smooth over $\Z_2$ of relative dimension $n$ with integral mod-$2$ reduction $S^{(n,k)}_0$ and unit group $(S^{(n,k)}_0)^\times = \langle 1 + Y \rangle \cong \Z$. Both $X$ and $U$ are admissible \'etale framings.
+\item The assignments
+\begin{equation}
+\label{eq:fnk-def}
+  F_{n,k}(y_i) = y_i \;\;(2 \le i \le n), \qquad
+  F_{n,k}(z) = A_{n,k}^{-1} z, \qquad
+  F_{n,k}(x) = A_{n,k}^{-2} u = (1 + Y)^{-2^k} u
+\end{equation}
+define an exact $\Z_2$-algebra automorphism $F_{n,k} \in \Aut_{\Z_2}(\widehat{S}^{(n,k)})$ (and mod-$2^m$ automorphism of $S^{(n,k)}/2^m$ for every $m \ge 1$) satisfying
+\[
+  \dd\log F_{n,k}(x) \;=\; \dd\log u - 2^k\,\dd\log(1 + Y)
+\]
+in $\Omega^1_{T_m(F_{n,k})/(\Z/2^m)}$. In particular, $J_{\log}^{(m)}(F_{n,k}) = I_n \in \GL_n(\Z/2^m\Z)$ is constant for every $1 \le m \le k$.
+\item \textbf{(Full $\Aut_{\F_2}(S^{(n,k)}_0)$ obstruction at level $m = k + 1$.)} There is \textbf{no} automorphism $F \in \Aut_{\Z/2^{k+1}}(\widehat{S}^{(n,k)}/2^{k+1})$ (lifting any $f \in \Aut_{\F_2}(S^{(n,k)}_0)$) whose logarithmic Jacobian $J_{\log}^{(k+1)}(F) \in M_n(T_{k+1}(F))$ has constant entries in $\Z/2^{k+1}\Z$.
+\item \textbf{(Sharp toric Frobenius congruence.)} On the sign-flipped presentation $z^2 - z = x((1-Y)^{2^{k-1}}-1)$ with $u' = (1-Y)^{-2^k}u$ and $X' = (u', y_2, \dots, y_n)$, the toric Frobenius lifts satisfy
+\[
+  \varphi_{X'}(u') - \varphi_U(u') \;=\; u^2\,\frac{(1+Y)^{2^k} - (1-Y)^{2^k}}{(1-Y)^{2^{k+1}}(1+Y)^{2^k}},
+\]
+which has \textbf{exact $2$-adic valuation $k + 1$} ($\equiv 0 \pmod{2^{k+1}}$ and $\not\equiv 0 \pmod{2^{k+2}}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~The partial derivative $\partial_z(z^2 + z - x Q_{n,k}) = 1 + 2z$ is a unit in $S^{(n,k)}$, so $S^{(n,k)}$ is smooth over $\Z_2$ of relative dimension $n$ with \'etale coordinates $X$. From $(1+2z)\,\dd z = Q_{n,k}\,\dd x + x\,\dd Q_{n,k}$ we get $\partial u / \partial x = (1 + 2z + Q_{n,k})/(1 + 2z) \in (S^{(n,k)})^\times$, so $U$ is also an admissible \'etale framing. Modulo $2$, $Q_{n,k} \equiv Y^{2^{k-1}}$ and $z^2 + z - x Y^{2^{k-1}}$ is linear in $x$ with $\gcd(Y^{2^{k-1}}, z^2 + z) = 1$, hence irreducible in $\F_2[y_2, \dots, y_n, z][x]$. Setting $R_y := \F_2[y_2, \dots, y_n, (1+Y)^{-1}]$ and $D := R_y[Y^{-1}]$, we obtain an injection $S^{(n,k)}_0 \hookrightarrow D[z]$ (since $x = Y^{-2^{k-1}}(z^2 + z) \in D[z]$). Moreover, the map $\pi : S^{(n,k)}_0 \to R_y$ sending $x \mapsto 0$, $z \mapsto 0$, $y_i \mapsto y_i$ is a well-defined ring retraction onto $R_y$. If $h \in D \cap S^{(n,k)}_0$, choose $N \ge 0$ with $Y^N h \in R_y$; applying $\pi$ gives $Y^N \pi(h) = \pi(Y^N h) = Y^N h$, hence $h = \pi(h) \in R_y$. Thus $D \cap S^{(n,k)}_0 = R_y$. Every unit of $D[z]$ lies in $D^\times$, so $(S^{(n,k)}_0)^\times \subset D^\times \cap S^{(n,k)}_0 = R_y^\times$. Since $1 + Y = 1 + y_2\cdots y_n$ is linear in $y_2$ with $\gcd(1, y_3\cdots y_n) = 1$, it is irreducible in $\F_2[y_2, \dots, y_n]$, whence $R_y^\times = \langle 1 + Y \rangle \cong \Z$.
+
+(2)~Over $\Z_2$, multiplying $F_{n,k}(z)^2 + F_{n,k}(z) - F_{n,k}(x)Q_{n,k}$ by $A_{n,k}^2$ gives
+\[
+  z^2 + A_{n,k} z - (x + z)(A_{n,k} - 1) \;=\; z^2 + z - x Q_{n,k} \;=\; 0.
+\]
+Moreover, $F_{n,k}(1+Y) = 1+Y$, $F_{n,k}(1+2z) = A_{n,k}^{-1}(1 + 2z + Q_{n,k}) \in (S^{(n,k)})^\times$, and $F_{n,k}(1 + 2z + Q_{n,k}) = F_{n,k}(A_{n,k} + 2z) = A_{n,k} + 2 A_{n,k}^{-1} z \equiv A_{n,k} \pmod{2}$, which is a unit in $\widehat{S}^{(n,k)}$ (and in $S^{(n,k)}/2^m$ for every $m \ge 1$). The explicit inverse is $F_{n,k}^{-1}(y_i) = y_i$, $F_{n,k}^{-1}(z) = A_{n,k} z$, $F_{n,k}^{-1}(x) = A_{n,k}^2 x - A_{n,k} z$, so $F_{n,k} \in \Aut_{\Z_2}(\widehat{S}^{(n,k)})$. Differentiating $F_{n,k}(x) = (1+Y)^{-2^k} u$ gives $\dd\log F_{n,k}(x) = \dd\log u - 2^k\,\dd\log(1+Y)$, which equals $\dd\log u$ modulo $2^m$ for all $1 \le m \le k$.
+
+(3)~Suppose $F \in \Aut_{\Z/2^{k+1}}(\widehat{S}^{(n,k)}/2^{k+1})$ lifts $f \in \Aut_{\F_2}(S^{(n,k)}_0)$ and has constant $J_{\log}^{(k+1)}(F) = M = (m_{ij}) \in \GL_n(\Z/2^{k+1}\Z)$ on $T_{k+1}(F)$. By Theorem~\ref{thm:2m-cartier}(1) with $m = k + 1$, the ratios
+\[
+  \lambda_1 := f(x)\,u^{-m_{11}}\prod_{i=2}^n y_i^{-m_{i1}}, \qquad
+  \lambda_j := f(y_j)\,u^{-m_{1j}}\prod_{i=2}^n y_i^{-m_{ij}} \quad (2 \le j \le n)
+\]
+all lie in $(K^\times)^{2^{k+1}}$, where $K = K_y(z)$ and $K_y = \F_2(y_2, \dots, y_n)$.
+
+\emph{Step~1 (Preservation of $R_y$ and $\delta = 0$).} Since $(S^{(n,k)}_0)^\times = \langle 1+Y \rangle$, we have $f(1+Y) = (1+Y)^{\pm 1}$, hence
+\[
+  f(y_2)\cdots f(y_n) \;=\; f(Y) \;=\; \frac{Y}{(1+Y)^\delta}, \qquad \delta \in \{0, 1\}.
+\]
+In the polynomial ring $D[z] \supset S^{(n,k)}_0$, the product $f(y_2)\cdots f(y_n)$ has $z$-degree $0$, so every factor $f(y_j)$ has $z$-degree $0$, i.e.\ $f(y_j) \in D \cap S^{(n,k)}_0 = R_y$. At the prime $z = 0$ of $K_y[z]$, $v_{z=0}(f(y_j)) = 0$, $v_{z=0}(y_i) = 0$, and $v_{z=0}(u) = 1$ (since $u = Y^{-2^{k-1}} z(z + (1+Y)^{2^{k-1}})$), so $v_{z=0}(\lambda_j) = -m_{1j} \equiv 0 \pmod{2^{k+1}}$ for all $2 \le j \le n$. Next, let $v_{1+Y}$ denote the Gauss extension to $K = K_y(z)$ of the $(1+Y)$-adic discrete valuation on $K_y$. Since $1+Y$ is irreducible in $\F_2[y_2, \dots, y_n]$, we have $v_{1+Y}(u) = \min(0, 2^{k-1}) = 0$, $v_{1+Y}(y_i) = 0$, and $v_{1+Y}(f(Y)) = -\delta$. Taking $v_{1+Y}$ of $\prod_{j=2}^n \lambda_j \in (K^\times)^{2^{k+1}}$ gives $-\delta \equiv 0 \pmod{2^{k+1}}$, forcing $\delta = 0$.
+
+\emph{Step~2 (Root matching in $K_y[z]$).} With $\delta = 0$, we have $f(1+Y) = 1+Y$, $f(Y) = Y$, and $f(Q_{n,k}) = Q_{n,k} = Y^{2^{k-1}}$ modulo $2$. Applying Step~1 to $f^{-1} \in \Aut_{\F_2}(S^{(n,k)}_0)$ (which also fixes $1+Y$ and $Y$) shows $f^{-1}(R_y) \subset R_y$ as well, so $f$ restricts to an $\F_2$-automorphism $\sigma := f|_D \in \Aut_{\F_2}(D)$ and extends to an $\F_2$-automorphism of $S^{(n,k)}_0[Y^{-1}] = D[z]$. Composing with $\sigma^{-1}$ on coefficients shows that $f(z) = a z + b$ for some $a \in D^\times$ and $b \in D$. Thus
+\[
+  f(x) \;=\; \frac{f(z)(f(z)+1)}{Y^{2^{k-1}}} \;=\; \frac{a^2}{Y^{2^{k-1}}}\bigl(z + a^{-1}b\bigr)\bigl(z + a^{-1}(b+1)\bigr)
+\]
+has two distinct simple roots $a^{-1}b$ and $a^{-1}(b+1)$ in $K_y[z]$, while $u = Y^{-2^{k-1}} z(z + (1+Y)^{2^{k-1}})$ has two distinct simple roots $0$ and $(1+Y)^{2^{k-1}}$. Because $m_{1j} \equiv 0 \pmod{2^{k+1}}$ for all $j \ge 2$ and $\det(M) \in (\Z/2^{k+1}\Z)^\times$, $m_{11}$ is odd (in particular $m_{11} \not\equiv 0 \pmod{2^{k+1}}$). For $\lambda_1$ to be a $2^{k+1}$-th power in $K_y(z)^\times$, the simple roots of $f(x)$ must cancel those of $u$, forcing $\{a^{-1}b, a^{-1}(b+1)\} = \{0, (1+Y)^{2^{k-1}}\}$ and $1 - m_{11} \equiv 0 \pmod{2^{k+1}}$. Hence $b \in \{0, 1\}$ and $a = (1+Y)^{-2^{k-1}}$, so $f(x) = a^2 u = (1+Y)^{-2^k} u$.
+
+\emph{Step~3 (The $(1+Y)$-adic contradiction).} Substituting $f(x) = (1+Y)^{-2^k} u$ and $1 - m_{11} \equiv 0 \pmod{2^{k+1}}$ into $\lambda_1$ gives $v_{1+Y}(\lambda_1) = -2^k \not\equiv 0 \pmod{2^{k+1}}$, contradicting $\lambda_1 \in (K^\times)^{2^{k+1}}$.
+
+(4)~Expanding $(1+Y)^{2^k} - (1-Y)^{2^k} = 2\sum_{j \text{ odd}} \binom{2^k}{j} Y^j$, every odd $j$ satisfies $v_2(\binom{2^k}{j}) = k - v_2(j) = k$, so every nonzero coefficient has $2$-adic valuation $k + 1$ (attained at $j = 1$).
+\end{proof}
+
+% ============================================================================
+\section{The Mod-$2^m$ Operadic Rigidity Hierarchy and Intermediate-Level Analysis}
+\label{sec:rigidity-tower}
+% ============================================================================
+
+To apply the pointwise evaluation bridge at arbitrary Witt levels $m \ge 1$, we first record the mod-$2^m$ induction extending Paper~2's mod-$4$ pointwise-to-constant principle~\cite[Lemma~5.5]{Paper2}.
+
+\begin{lemma}[Mod-$2^m$ pointwise-to-constant principle --- PROVED]
+\label{lem:pointwise-const-2m}
+Let $m \ge 1$ and let $T$ be a smooth flat $\Z/2^m\Z$-algebra whose mod-$2$ reduction $T_0 := T/2$ is a finite-type integral domain over $\F_2$. If $a \in T$ satisfies $a(P) \in \Z/2^m\Z$ for every $W_m(\F_{2^d})$-point $P \in \Spec(T)(W_m(\F_{2^d}))$ and every $d \ge 1$, then $a$ is a constant in $\Z/2^m\Z$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $m \ge 1$. For $m = 1$, every $\overline{\F}_2$-point of $\Spec(T_0)$ is defined over some $\F_{2^d}$, so $\bar{a}^2 = \bar{a}$ at every $\overline{\F}_2$-point of the reduced finite-type $\F_2$-algebra $T_0$; by Hilbert's Nullstellensatz, $\bar{a}^2 = \bar{a}$ in the integral domain $T_0$, forcing $\bar{a} \in \{0, 1\} = \F_2$. For $m \ge 2$, smoothness of $T$ over $\Z/2^m\Z$ implies that every $W_{m-1}(\F_{2^d})$-point lifts to a $W_m(\F_{2^d})$-point, so by the induction hypothesis $a \bmod 2^{m-1} = c \in \Z/2^{m-1}\Z$. Lifting $c$ to $\tilde{c} \in \{0, \dots, 2^{m-1}-1\} \subset \Z/2^m\Z$, we have $a - \tilde{c} \in 2^{m-1} T$. By flatness of $T$ over $\Z/2^m\Z$, multiplication by $2^{m-1}$ yields an isomorphism $T_0 \xrightarrow{\sim} 2^{m-1} T$, so $a - \tilde{c} = 2^{m-1} g$ for a unique $g \in T_0$. Lifting each $\F_{2^d}$-point $\bar{P}$ of $T_0$ to a $W_m(\F_{2^d})$-point $P$ of $T$ gives $2^{m-1} g(\bar{P}) = a(P) - \tilde{c} \in 2^{m-1}(\Z/2^m\Z) \subset W_m(\F_{2^d})$, whence $g(\bar{P}) \in \F_2$ (as $2^{m-1} : \F_{2^d} \hookrightarrow W_m(\F_{2^d})$ is injective). By the $m = 1$ case, $g \in \{0, 1\}$, so $a = \tilde{c} + 2^{m-1} g \in \Z/2^m\Z$.
+\end{proof}
+
+Combining Theorem~\ref{thm:snk} and Lemma~\ref{lem:pointwise-const-2m} with Paper~2's associated-graded evaluation bridge~\cite[Proposition~5.7]{Paper2}, bar-bialgebra $\E_2$-rigidity~\cite[Theorem~5.11]{Paper2}, and Lemma~F~\cite[Lemma~5.12]{Paper2}, we obtain the complete mod-$2^m$ operadic rigidity hierarchy on $\widehat{S}^{(n,k)}$.
+
+\begin{theorem}[Mod-$2^m$ operadic rigidity hierarchy on $\widehat{S}^{(n,k)}$]
+\label{thm:rigidity-tower}
+Let $n \ge 2$ and $k \ge 1$, and consider $\widehat{S}^{(n,k)} = (S^{(n,k)})^\wedge_2$ with admissible framings $X$ and $U$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textbf{(All-weights mod-$2^m$ associated-graded equivalence for $1 \le m \le k$ --- CONDITIONAL on $\mathrm{R1\text{-}alg}$.)} Under $\mathrm{R1\text{-}alg}$, for every $1 \le m \le k$, the automorphism $F_{n,k} \bmod 2^m$ induces an unnormalized all-weights equivalence
+\[
+  \Tot(\Psi_{n,k}^{(m)}) \;:\; \gr^\star\bigl(F^\star_{\mathrm{alg}}(\widehat{S}^{(n,k)}, X)/2^m\bigr) \;\xrightarrow{\;\sim\;}\; \gr^\star\bigl(F^\star_{\mathrm{alg}}(\widehat{S}^{(n,k)}, U)/2^m\bigr)
+\]
+in $\GrDAlg_{(\Z/2^m)[\bar{t}]}$ whose weight-$1$ cohomology map agrees with $\dd F_{n,k} \bmod 2^m$.
+\item \textbf{(Mod-$2^k$ evaluation-bridge compatibility --- PROVED.)} For every $1 \le m \le k$, $J_{\log}^{(m)}(F_{n,k}) = I_n \in \GL_n(\Z/2^m\Z)$, so the pointwise $W_m(\F_{2^d})$ evaluation-bridge obstruction vanishes identically through level $m = k$.
+\item \textbf{(Mod-$2^{k+1}$ $\E_\infty$ Statement~B --- CONDITIONAL on $\mathrm{R1\text{-}alg}$ and \emph{DAG~XIII}.)} Assume $\mathrm{R1\text{-}alg}$ and Lurie~\cite[Theorem~2.6.13]{DAGXIII}. Over $(\Z/2^{k+1})\llbracket t\rrbracket$ (and hence over $\Z_2\llbracket t\rrbracket$),
+\[
+  \Equiv_{\FilAlg_{\E_\infty}((\Z/2^{k+1})\llbracket t\rrbracket)}\bigl(F^\star_{\mathrm{alg}}(\widehat{S}^{(n,k)}, X)/2^{k+1},\, F^\star_{\mathrm{alg}}(\widehat{S}^{(n,k)}, U)/2^{k+1}\bigr) \;=\; \varnothing.
+\]
+\item \textbf{(Mod-$2^{k+1}$ augmented $\E_2$ Statement~B --- CONDITIONAL on $\mathrm{R1\text{-}alg}$ alone.)} Assume $\mathrm{R1\text{-}alg}$ (no \emph{DAG~XIII} is needed). Over $(\Z/2^{k+1})\llbracket t\rrbracket$,
+\[
+  \Equiv_{\FilAlg_{\E_2}^{\mathrm{aug}}((\Z/2^{k+1})\llbracket t\rrbracket)}\bigl(F^\star_X/2^{k+1},\, F^\star_U/2^{k+1}\bigr) \;=\; \varnothing.
+\]
+\item \textbf{(Sharpness at $\E_1$ --- PROVED.)} Because $C^*(T^n; W_{k+1}(\F_{2^d})) \simeq_{\E_1} \Lambda_{W_{k+1}(\F_{2^d})}(x_1, \dots, x_n)$ is strictly $\E_1$-formal~\cite[Theorem~5.10]{Paper2}, pointwise rigidity fails at $\E_1$ for all $n \ge 2$ and $k \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Set $X' := (u', y_2, \dots, y_n)$ with $u' := F_{n,k}(x) = \alpha u$, $\alpha := (1+Y)^{-2^k} \in (\widehat{S}^{(n,k)})^\times$. In $\gr^\star_{\qHdg}(q\widehat{D}^\bullet_U)/2^m$, all cosimplicial structure maps on weight~$0$ coincide with $\mathrm{id}_{S^{(n,k)}/2^m}$ (since the diagonal ideal lies in $\Fil^1$). The scaled $q$-PD generators $\bar{g}_{d,u}^{(r,s)}$ satisfy the homogeneous multiplication relation
+\[
+  \bar{g}_{d_1,u}\cdot \bar{g}_{d_2,u} \;=\; \sum_{r=0}^{\min(d_1,d_2)} \binom{d_1+d_2-r}{d_1}\binom{d_1}{r} (\bar{t}\,u^{(0)})^r\,\bar{g}_{d_1+d_2-r,u}
+\]
+and Chu--Vandermonde comultiplication $d^1(\bar{g}_{d,u}) = \sum_{a+b=d} \bar{g}_{a,u}^{(0,1)}\bar{g}_{b,u}^{(1,2)}$ identically over $\Z_2$, hence modulo $2^m$. Because $u'^{(0)} = \alpha^{(0)} u^{(0)}$, the rescaling $\Phi_m(\bar{g}_{d,u'}^{(r,s)}) := (\alpha^{(0)})^d \bar{g}_{d,u}^{(r,s)}$, $\Phi_m(\bar{g}_{d,y_i'}^{(r,s)}) := \bar{g}_{d,y_i}^{(r,s)}$ defines a strict cosimplicial isomorphism $\Phi_m : \gr^\star_{\qHdg}(q\widehat{D}^\bullet_{X'})/2^m \xrightarrow{\sim} \gr^\star_{\qHdg}(q\widehat{D}^\bullet_U)/2^m$ over $(\Z/2^m)[\bar{t}]$. Moreover, for $1 \le m \le k$, $\dd\alpha = -2^k(1+Y)^{-2^k-1}\dd Y \equiv 0 \pmod{2^m}$, so $\Phi_m(\bar{a}_{u'}) = \alpha^{(0)}\bar{a}_u$ agrees with $\dd F_{n,k}$ on $H^1(\gr^1)$. Composing with $(F_{n,k} \bmod 2^m)_*$ and totalizing under $\mathrm{R1\text{-}alg}$ yields $\Tot(\Psi_{n,k}^{(m)})$.
+
+(2)~Immediate from Theorem~\ref{thm:snk}(2).
+
+(3)~and~(4)~Suppose an equivalence $\Phi : F^\star_X/2^{k+1} \xrightarrow{\sim} F^\star_U/2^{k+1}$ exists in $\FilAlg_{\E_\infty}$ (resp.\ $\FilAlg_{\E_2}^{\mathrm{aug}}$), and set $F := H^0(\gr^0(\Phi)) \in \Aut_{\Z/2^{k+1}}(\widehat{S}^{(n,k)}/2^{k+1})$. By Paper~2's evaluation bridge~\cite[Proposition~5.7]{Paper2} (applied over $\Z/2^{k+1}\Z$ on $T_{k+1}(F)$), specializing $\Phi_{\bar{t}=1}$ at every $W_{k+1}(\F_{2^d})$-point $P \in \Spec(T_{k+1}(F))(W_{k+1}(\F_{2^d}))$ produces an $\E_\infty$ (resp.\ augmented $\E_2$) equivalence $\Phi_P$ of $C^*(T^n; W_{k+1}(\F_{2^d}))$ with $H^1(\Phi_P) = J_{\log}^{(k+1)}(F)(P)$. Applying Paper~2's Lemma~F~\cite[Lemma~5.12]{Paper2} (under \emph{DAG~XIII} Theorem~2.6.13) for $\E_\infty$, or~\cite[Theorem~5.11]{Paper2} (using the Baues / Gerstenhaber--Voronov bar product~\cite{Baues81,GV95} over the local ring $W_{k+1}(\F_{2^d})$) for augmented $\E_2$, forces $J_{\log}^{(k+1)}(F)(P) \in \GL_n(\Z/2^{k+1}\Z)$ for all $P$ and all $d \ge 1$. By Lemma~\ref{lem:pointwise-const-2m} (with $m = k + 1$), $J_{\log}^{(k+1)}(F)$ has constant entries in $\Z/2^{k+1}\Z$, contradicting Theorem~\ref{thm:snk}(3).
+
+(5)~Follows from~\cite[Theorem~5.10]{Paper2}.
+\end{proof}
+
+We next resolve the intermediate-level ($k \ge 2$, $1 \le m \le k$) behavior on $\widehat{S}^{(n,k)}$ at the associated-graded, de Rham ($t = 0$), and strict $q$-PD ($t \neq 0$) levels.
+
+\begin{theorem}[Intermediate-level filtered existence at $t = 0$ and mod-$(2^k, t^2)$ $q$-PD strict-rescaling obstruction]
+\label{thm:intermediate-level}
+Let $n \ge 2$, $k \ge 1$, and $1 \le m \le k$, and set $\alpha := (1+Y)^{-2^k} \in (\widehat{S}^{(n,k)})^\times$ and $u' := F_{n,k}(x) = \alpha u$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textbf{(Strict Hodge-filtered de Rham existence at $t = 0$ --- PROVED.)} In the ordinary divided-power \v{C}ech nerve $D^\bullet_U := q\widehat{D}^\bullet_U / t$ (the Hodge-filtered de Rham specialization $t = 0$), for every $1 \le r \le 2^k$ we have $v_2\!\bigl(\binom{2^k}{r} r!\bigr) \ge k \ge m$, whence
+\[
+  (1 + Y^{(1)})^{2^k} - (1 + Y^{(0)})^{2^k} \;=\; \sum_{r=1}^{2^k} \binom{2^k}{r} r!\,(1 + Y^{(0)})^{2^k - r}\,\gamma_r(\Delta Y) \;\equiv\; 0 \pmod{2^m}
+\]
+identically in $D^1_U / 2^m$. Consequently $\alpha^{(1)} \equiv \alpha^{(0)} \pmod{2^m}$, and the rescaling $\gamma_d(a_{u'}) \mapsto (\alpha^{(0)})^d \gamma_d(a_u)$ composed with $(F_{n,k})_*$ yields a \textbf{strict filtered cosimplicial PD isomorphism} $D^\bullet_X/2^m \xrightarrow{\sim} D^\bullet_U/2^m$, hence an unconditional filtered $\E_\infty$-equivalence of Hodge-filtered de Rham complexes modulo $2^m$ for all $1 \le m \le k$.
+\item \textbf{(All-weights associated-graded equivalence for $1 \le m \le k$ --- CONDITIONAL on $\mathrm{R1\text{-}alg}$.)} Under $\mathrm{R1\text{-}alg}$, Theorem~\ref{thm:rigidity-tower}(1) gives an unnormalized all-weights equivalence in $\GrDAlg_{(\Z/2^m)[\bar{t}]}$ for every $1 \le m \le k$.
+\item \textbf{(Mod-$(2^k, t^2)$ $q$-PD strict-rescaling obstruction for $k \ge 2$ --- PROVED.)} For $k \ge 2$, in the $q$-PD ring $q\widehat{D}^1_U$ at $t \neq 0$ (where $(\Delta Y)^2 = (2+t)\,g_{2,Y} + t Y^{(0)} \Delta Y$), we have
+\begin{equation}
+\label{eq:qpd-t-defect}
+  (1 + Y^{(1)})^{2^k} - (1 + Y^{(0)})^{2^k} \;\equiv\; -2^{k-1} t\,(1 + Y^{(0)})^{2^k - 2}\bigl(g_{2,Y} + Y^{(0)}\Delta Y\bigr) \;\not\equiv\; 0 \pmod{(2^k,\, t^2)},
+\end{equation}
+so $\alpha^{(1)} \not\equiv \alpha^{(0)} \pmod{(2^k, t^2)}$. Thus naive strict cosimplicial rescaling $g_{d,u'} \mapsto (\alpha^{(0)})^d g_{d,u}$ does \textbf{not} lift from $t = 0$ to $q\widehat{D}^\bullet_U / (2^k, t^2)$ for any $k \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~For every $1 \le r \le 2^k$, $\binom{2^k}{r} r! = 2^k(2^k-1)\cdots(2^k-r+1)$ is divisible by $2^k$, hence vanishes modulo $2^m$ for all $1 \le m \le k$. Since $(\Delta Y)^r = r!\,\gamma_r(\Delta Y)$ in $D^1_U$, the binomial expansion of $(1+Y^{(1)})^{2^k} - (1+Y^{(0)})^{2^k} = ((1+Y^{(0)}) + \Delta Y)^{2^k} - (1+Y^{(0)})^{2^k}$ vanishes identically modulo $2^m$, giving $\alpha^{(1)} \equiv \alpha^{(0)} \pmod{2^m}$ in every cosimplicial degree. Hence $a_{u'} = \alpha^{(1)} u^{(1)} - \alpha^{(0)} u^{(0)} \equiv \alpha^{(0)} a_u \pmod{2^m}$, and $\gamma_d(a_{u'}) \mapsto (\alpha^{(0)})^d \gamma_d(a_u)$ preserves all PD relations and cosimplicial structure maps modulo $2^m$.
+
+(2)~Proved in Theorem~\ref{thm:rigidity-tower}(1).
+
+(3)~In $q\widehat{D}^1_U$, $[r]_q! \equiv r!\bigl(1 + \frac{r(r-1)}{4}\,t\bigr) \pmod{t^2}$ for $r \ge 2$. Expanding $((1+Y^{(0)}) + \Delta Y)^{2^k} - (1+Y^{(0)})^{2^k}$ modulo $(2^k, t^2)$:
+\begin{itemize}[leftmargin=1.6em]
+\item $r = 1$: $\binom{2^k}{1}\Delta Y = 2^k \Delta Y \equiv 0 \pmod{2^k}$;
+\item $r = 2$: $\binom{2^k}{2}(\Delta Y)^2 = 2^{k-1}(2^k - 1)\bigl((2+t)g_{2,Y} + t Y^{(0)}\Delta Y\bigr) \equiv -2^{k-1} t\bigl(g_{2,Y} + Y^{(0)}\Delta Y\bigr) \pmod{2^k}$;
+\item $r \ge 3$: every term in $(\Delta Y)^r$ modulo $t^2$ is an integer linear combination of $r!\,g_{r,Y}$ (whose coefficient $\binom{2^k}{r}r!$ has $v_2 \ge k+1$) and $t$-multiples of lower $q$-PD generators whose $2$-adic valuation is at least $v_2\!\bigl(\binom{2^k}{r} r! \cdot \frac{r(r-1)}{4}\bigr) \ge k$ (at $r=3$, $v_2(2^k(2^k-1)(2^k-2)\cdot \frac{3}{2}) = k$; for $r \ge 4$, $v_2(2^k\cdots(2^k-r+1)) \ge k+1$ with an extra factor of $2$ whenever $r \equiv 2,3 \pmod 4$, since then $r \ge 6$ and both $2^k-2$ and $2^k-4$ are even).
+\end{itemize}
+Therefore only $r = 2$ survives modulo $(2^k, t^2)$, yielding~\eqref{eq:qpd-t-defect}. Since $g_{2,Y}$ and $\Delta Y$ are linearly independent over $S^{(n,k)}/2^k$ and $2^{k-1} \not\equiv 0 \pmod{2^k}$, $\alpha^{(1)} - \alpha^{(0)} \not\equiv 0 \pmod{(2^k, t^2)}$.
+\end{proof}
+
+The next theorem sharpens the strict defect at every intermediate level. It does not remove $\mathrm{R1\text{-}alg}$ from Theorem~\ref{thm:intermediate-level}(2), and it does not decide the homotopy-coherent lift.
+
+\begin{theorem}[Strict $t$-order of the intermediate $q$-PD defect --- PROVED]
+\label{thm:t-order}
+Let $n \ge 2$, $k \ge 1$, and $1 \le m \le k$. Write $N = 2^k$, $y = Y^{(0)}$, $a = \Delta Y$, $s_Y = 1+y$, $s = k-m+1$, and
+\[
+  h \;:=\; g_{2,Y} + y\,a, \qquad
+  \Sigma_{k,s}(y) \;:=\; \sum_{i=0}^{2^{k-s}-1} y^{\,i\,2^s}.
+\]
+Work in the free rank-$1$ $q$-PD envelope of $a$ at $q = 1+t$: the symbols $g_n$ are a free basis over $\Z[y,t]$, with $\varphi_n(a) = [n]_q!\,g_n$ and with structure constants in $\Z[y,t]$. In particular $g_1 = a$ and $(2+t)h = a(a+2y)$. Expand $\Delta = (s_Y+a)^N - s_Y^N = \sum_{n \ge 1} c_n g_n$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textbf{(Leading class --- PROVED.)} In this envelope,
+\begin{equation}
+\label{eq:t-order-class}
+  \Delta \;\equiv\; 2^{m-1}\, t^{2^s-1}\, y^{2^s-2}\, \Sigma_{k,s}(y)\, h
+  \pmod{(2^m,\, t^{2^s})}.
+\end{equation}
+Every coefficient of $t^e$ with $e < 2^s-1$ is divisible by $2^m$. At $t$-degree $2^s-1$, every $c_n$ with $n \ge 3$ is divisible by $2^m$, and the coefficients of $g_2$ and $g_1$ are exactly the two blocks of~\eqref{eq:t-order-class}. Each of those monomials has $2$-adic valuation $m-1$.
+\item \textbf{(Sharp vanishing --- PROVED.)} Consequently $\Delta = 0$ in the envelope modulo $(2^m, t^{2^s-1})$, and $\Delta \ne 0$ modulo $(2^m, t^{2^s})$. The same nonvanishing holds in $q\widehat{D}^1_U$.
+\item \textbf{(Naive rescaling window --- PROVED.)} The baseline rescaling $g_{d,u'} \mapsto (\alpha^{(0)})^d g_{d,u}$, with $\alpha = (1+Y)^{-N}$, is a strict filtered cosimplicial $q$-PD isomorphism over $(\Z/2^m)[t]/(t^d)$ if and only if $d \le 2^{k-m+1}-1$. It fails for every $d \ge 2^{k-m+1}$, including over $(\Z/2^m)\llbracket t\rrbracket$.
+\item \textbf{(Staircase --- PROVED.)} Let $\mu(j)$ be the least $2$-adic valuation of a coefficient of $t^j$ in any $c_n$, or $+\infty$ if that degree is absent, and let $\kappa(j) = \lfloor \log_2(j+1)\rfloor$. Then $\mu(j) \ge k - \kappa(j)$ for every $j \ge 0$, interpreting a negative lower bound as the integrality bound $\mu(j) \ge 0$. Equality holds at every $j = 2^r-1$ with $0 \le r \le k$.
+\end{enumerate}
+The case $m = k$ is Theorem~\ref{thm:intermediate-level}(3): the window is $d \le 1$, and the layer at $t^1$ equals $2^{k-1} t\,(1+y)^{2^k-2} h$ modulo $2^k$. This matches~\eqref{eq:qpd-t-defect} because $(1+y)^{2^k-2} \equiv \Sigma_{k,1}(y) \pmod 2$ and $-2^{k-1} \equiv 2^{k-1} \pmod{2^k}$.
+
+\textbf{Not claimed.} Existence or non-existence of an object of $\Equiv_{\FilAlg_{\E_2}^{\mathrm{aug}}}((\Z/2^m)\llbracket t\rrbracket)$ or of $\Equiv_{\FilAlg_{\E_\infty}}((\Z/2^m)\llbracket t\rrbracket)$ for $k \ge 2$ and $2 \le m \le k$. Removal of $\mathrm{R1\text{-}alg}$ from Theorem~\ref{thm:intermediate-level}(2). Any new statement at level $m = k+1$. Any closure in this paper of Paper~2 Open Problem~5.16 (closed in Paper~2 v1.3 under $\mathrm{R1\text{-}alg}$) or of Proposition~\ref{prop:unaug-e2}.
+\end{theorem}
+
+\begin{proof}
+Write $\Delta_k = (s_Y+a)^{2^k} - s_Y^{2^k}$, so $\Delta_k = 2\,s_Y^{2^{k-1}}\Delta_{k-1} + \Delta_{k-1}^2$ and $\Delta_1 = 2 s_Y a + a^2$.
+
+\emph{Two exact identities.} Modulo $t^2$, the nodes are $z_i \equiv i\,yt$. Then $\varphi_2 = a^2 - yt\,a$, $\varphi_3 \equiv a^3 - 3yt\,a^2$, and $\varphi_4 \equiv a^4 - 6yt\,a^3$, whence $\varphi_2^2 \equiv \varphi_4 + 4yt\,\varphi_3$. Dividing by $[2]_q!^2 = (2+t)^2 \equiv 4+4t$ is exact on the two surviving coefficients and gives $g_2^2 \equiv 6yt\,g_3 + (6+12t)g_4 \pmod{t^2}$. Both coefficients are even, so $g_2^2 \equiv 0 \pmod{(2,t^2)}$. Expanding $h^2$ and reducing $g_1^2 = (2+t)g_2 + ty\,g_1$ then yields $h^2 \equiv t y^2 h \pmod{(2,t^2)}$. In the envelope reduced modulo $2$, this is the exact equality $h^2 = t y^2 h + t^2 C$ for some envelope element $C$, and $a^2 = t h$.
+
+From that equality and the freshman's dream in characteristic $2$, $h^{2^m} \equiv t^{2^m-1} y^{2^{m+1}-2} h \pmod{t^{2^m}}$ for every $m \ge 0$. The case $m = 0$ is immediate. If the claim holds for $m-1$, then
+\[
+  h^{2^m}
+  = \bigl(t^{2^{m-1}-1} y^{2^m-2} h + t^{2^{m-1}} D\bigr)^2
+  = t^{2^m-2} y^{2^{m+1}-4} h^2
+  = t^{2^m-1} y^{2^{m+1}-2} h
+\]
+modulo $t^{2^m}$.
+
+\emph{The mod-$2$ layer.} Modulo $2$, $\Delta_k = \Delta_{k-1}^2$ and $\Delta_1 = th$, so $\Delta_k = (th)^{2^{k-1}}$. The power identity at exponent $2^{k-1}$ gives $\Delta_k \equiv t^{2^k-1} y^{2^k-2} h \pmod{(2, t^{2^k})}$. This is~\eqref{eq:t-order-class} at $m = 1$, where $s = k$ and $\Sigma_{k,k} = 1$. The coefficient $1$ is odd.
+
+\emph{Induction for $m \ge 2$.} Assume the theorem at $(k-1, m-1)$. The auxiliary index is again $s$, and $\Sigma_{k,s} = (1+y^{2^{k-1}})\Sigma_{k-1,s}$, because the shift $2^{k-1} = 2^{m-2}\cdot 2^s$ is exactly one block of the geometric sum. The inductive class
+\[
+  L = 2^{m-2}\, t^{2^s-1}\, y^{2^s-2}\, \Sigma_{k-1,s}(y)\, h
+\]
+therefore satisfies $\Delta_{k-1} = L + 2^{m-1}\alpha + t^{2^s}\beta$ in the integral envelope. Substitute into the recursion and reduce modulo $(2^m, t^{2^s})$. Every term that contains the factor $2\cdot 2^{m-1}$, the square $(2^{m-1}\alpha)^2$ (valuation $2m-2 \ge m$), or the factor $t^{2^s}$ contributes nothing. The summand $L$ is homogeneous of $t$-degree $2^s-1$, and structure constants lie in $\Z[y,t]$, so $L^2$ has $t$-degree at least $2^{s+1}-2 \ge 2^s$. The only surviving term is $2\,s_Y^{2^{k-1}} L$. Since $v_2\bigl(\binom{2^{k-1}}{i}\bigr) \ge 1$ for $0 < i < 2^{k-1}$,
+\[
+  (1+y)^{2^{k-1}} = 1 + y^{2^{k-1}} + 2R(y), \qquad R \in \Z[y],
+\]
+and multiplication by $2^{m-1}$ kills $2R$. The remaining factor $(1+y^{2^{k-1}})$ multiplies the residue polynomial onto $y^{2^s-2}\Sigma_{k,s}$ with no overlapping monomials: the first block ends at exponent $2^{k-1}-2$ and the second begins at $2^{k-1}+2^s-2$. This is~\eqref{eq:t-order-class} at $(k,m)$. The coefficient of $h$ is $2^{m-1}$ on a nonempty set of monomials, so the class is nonzero modulo $2^m$. Coefficients of $g_n$ for $n \ge 3$ do not occur in $L$, and every other contribution at $t$-degree $2^s-1$ lies in $(2^m)$.
+
+The induction is well-founded: the case $m = 1$ is the mod-$2$ layer for every $k$, and each step $(k,m)$ with $m \ge 2$ calls $(k-1, m-1)$.
+
+\emph{Passage to $q\widehat{D}^1_U$, and the window.} Vanishing of $\Delta$ in the free envelope implies vanishing in $q\widehat{D}^1_U$. For the converse at the critical degree, suppose $2^{m-1}(P g_{2,Y} + y P\, a) = 2^m \zeta$ in $q\widehat{D}^1_U$ with $P = y^{2^s-2}\Sigma_{k,s}(y)$. Multiplication by $2^{k-m}$ yields $2^{k-1}(P g_{2,Y} + y P\, a) = 0$ in $q\widehat{D}^1_U/2^k$. The proof of Theorem~\ref{thm:intermediate-level}(3) records that $g_{2,Y}$ and $\Delta Y$ are linearly independent over $S^{(n,k)}/2^k$. Thus $2^{k-1} P = 0$ in $S^{(n,k)}/2^k$. But $P$ has a coefficient equal to $1$, and $S^{(n,k)}$ is free as a $\Z_2[x,y_2,\dots,y_n]$-module on $\{1,z\}$, so $v_2(2^{k-1} P) = k-1$. The image of $\Delta$ is therefore nonzero in $q\widehat{D}^1_U/(2^m, t^{2^s})$.
+
+If $d \le 2^s-1$, every $c_n$ is divisible by $2^m$ through $t$-degree $d-1$, so $\Delta = 0$ modulo $(2^m, t^d)$. Then $\alpha^{(1)} \equiv \alpha^{(0)}$ in that quotient, and the rescaling argument of Theorem~\ref{thm:intermediate-level}(1) produces a strict filtered cosimplicial $q$-PD isomorphism over $(\Z/2^m)[t]/(t^d)$. If $d \ge 2^s$, the critical class survives, so $\alpha^{(1)} \not\equiv \alpha^{(0)}$ and the same naive formula fails. A strict isomorphism over the truncation is in particular a coherent equivalence, so the mapping space is nonempty for $d \le 2^s-1$ for that trivial reason. No filtered homotopy killing the critical class over $(\Z/2^m)\llbracket t\rrbracket$ is constructed here, and none is excluded. Baseline Theorem~\ref{thm:snk}(2) gives $J_{\log}^{(m)}(F_{n,k}) = I_n$ for all $1 \le m \le k$, so the evaluation bridge that empties level $m = k+1$ is absent throughout the intermediate range.
+
+\emph{The staircase.} Equality at $j = 2^r-1$ for $1 \le r \le k$ is the theorem at $m = k-r+1$: the valuation is $m-1 = k-r = k-\kappa(j)$. At $r = 0$ the constant term is the ordinary divided-power coefficient $\binom{2^k}{1}1! = 2^k$ of Theorem~\ref{thm:intermediate-level}(1), of valuation $k$. If some $j$ had $\mu(j) < k-\kappa(j)$, then $k-\kappa(j) \ge 1$. Set $m = \mu(j)+1$, so $1 \le m \le k$ and $\kappa(j) \le k-m$. Then $j \le 2^{\kappa(j)+1}-2 < 2^{k-m+1}-1$, hence $\mu(j) \ge m$, a contradiction.
+
+\emph{Match with~\eqref{eq:qpd-t-defect}.} Modulo $2$, $(1+y)^{2^k-2} = (1+y^{2^k})/(1+y^2) = \sum_{i=0}^{2^{k-1}-1} y^{2i} = \Sigma_{k,1}(y)$. Multiplying by $2^{k-1}$ lifts the congruence to modulus $2^k$, and $-2^{k-1} \equiv 2^{k-1} \pmod{2^k}$.
+\end{proof}
+
+% ============================================================================
+\section{Explicit $2^m$-Adic Mahler Idempotents and the General Artin--Schreier Atlas}
+\label{sec:mahler-atlas}
+% ============================================================================
+
+\begin{theorem}[Explicit $2^m$-adic Mahler idempotent and $W_{k+1}(\F_4)$ witness --- PROVED]
+\label{thm:mahler-2m}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item For every $m \ge 2$, in $H^0(\Barc(C^*(S^1; \Z/2^m\Z))) \cong C^0_{\mathrm{cont}}(\Z_2, \Z/2^m\Z)$ equipped with the $\cup_1$ overlap-shuffle product $\star$, the $(m+1)$-term element
+\begin{equation}
+\label{eq:e0m}
+  e_0^{(m)} \;:=\; 1 + \sum_{j=1}^m (-1)^j 2^{j-1} \gamma_j
+\end{equation}
+satisfies $e_0^{(m)} \star e_0^{(m)} = e_0^{(m)}$ modulo $2^m$ and represents the indicator function $\mathbf{1}_{2\Z_2} : \Z_2 \to \{0, 1\} \subset \Z/2^m\Z$. At $m = 2$, $e_0^{(2)} = 1 + 3\gamma_1 + 2\gamma_2$ recovers Paper~2's mod-$4$ idempotent~\cite[Theorem~5.11]{Paper2}.
+\item On $\widehat{S}^{(n,k)}$, evaluating $J_{\log}^{(k+1)}(F_{n,k})$ at any $W_{k+1}(\F_4)$-point $P$ with $y_2(P) = \omega$ ($\omega^2 + \omega + 1 = 0$) and $y_3(P) = \cdots = y_n(P) = 1$ yields off-diagonal entries
+\[
+  -2^k\,\frac{\omega}{1+\omega} \;\equiv\; 2^k(1 + \omega) \;\equiv\; 2^k\omega^2 \;\notin\; \Z/2^{k+1}\Z
+  \qquad \text{in } W_{k+1}(\F_4),
+\]
+explicitly violating the idempotent-value constraint on $C^0_{\mathrm{cont}}(\Z_2^n, W_{k+1}(\F_4))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~For every integer $a \ge 0$, expanding $(1 - 2)^a = \sum_{j=0}^a (-2)^j \binom{a}{j}$ in $\Z$ and dividing $1 + (-1)^a$ by $2$ gives $\mathbf{1}_{2\Z}(a) = 1 + \sum_{j=1}^a (-1)^j 2^{j-1} \binom{a}{j}$. Since $2^m \mid 2^{j-1}$ for all $j \ge m + 1$, the Mahler expansion truncates identically at $j = m$ modulo $2^m$. Under the bialgebra isomorphism $\gamma_j \mapsto \binom{a}{j}$~\cite[Theorem~5.11(1)]{Paper2}, $\mathbf{1}_{2\Z_2}^2 = \mathbf{1}_{2\Z_2}$ gives $e_0^{(m)} \star e_0^{(m)} = e_0^{(m)}$.
+
+(2)~In $W_{k+1}(\F_4) = (\Z/2^{k+1}\Z)[\omega]/(\omega^2 + \omega + 1)$, $(1+\omega)(-\omega) = 1$, so $-2^k \omega/(1+\omega) = 2^k\omega^2 \equiv 2^k + 2^k\omega \pmod{2^{k+1}}$, whose $\omega$-coefficient $2^k$ is nonzero modulo $2^{k+1}$.
+\end{proof}
+
+We now extend Paper~2's four-chart atlas to arbitrary Artin--Schreier curved hypersurfaces in any dimension $n \ge 2$ and give a complete exact classification of the failure level of the canonical $\Z_2$-automorphism $F_Q$. Let $Q(y_2, \dots, y_n) \in \Z_2[y_2, \dots, y_n]$ satisfy $\bar{Q} \notin \{0, 1\}$ in $\F_2[y_2, \dots, y_n]$, and set
+\[
+  S_Q \;:=\; \Bigl(\Z_2[x, y_2, \dots, y_n, z] / \bigl(z^2 + z - x\,Q(y)\bigr)\Bigr)\Bigl[(1+2z)^{-1},\, (1+2z+Q(y))^{-1},\, (1+Q(y))^{-1}\Bigr]
+\]
+with framings $X = (x, y_2, \dots, y_n)$ and $U = (x+z, y_2, \dots, y_n)$, and $2$-adic completion $\widehat{S}_Q := (S_Q)^\wedge_2$. Write
+\[
+  A(y) \;:=\; 1 + Q(y) \;=\; \sum_{\alpha \in \Z_{\ge 0}^{n-1}} a_\alpha\,y^\alpha \;\in\; \Z_2[y_2, \dots, y_n],
+\]
+where $\alpha = (\alpha_2, \dots, \alpha_n)$ and $y^\alpha = y_2^{\alpha_2}\cdots y_n^{\alpha_n}$. Since $\bar{Q} \notin \{0, 1\}$, the mod-$2$ reduction $\bar{A} = 1 + \bar{Q}$ is neither $0$ nor $1$, so its mod-$2$ support $\operatorname{supp}(\bar{A}) := \{\alpha : v_2(a_\alpha) = 0\}$ is nonempty. We associate three invariants to $Q$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item The \emph{dyadic $2$-power index}
+\begin{equation}
+\label{eq:nu-Q}
+  \nu(Q) \;:=\; \max\Bigl\{ s \ge 0 \;:\; 1 + \bar{Q} \in \bigl(\F_2(y_2, \dots, y_n)^\times\bigr)^{2^s} \Bigr\} \;=\; \min_r v_2(e_r) \;\in\; \Z_{\ge 0},
+\end{equation}
+where $1 + \bar{Q} = \prod_r p_r^{e_r}$ is the irreducible factorization in the UFD $\F_2[y_2, \dots, y_n]$.
+\item The \emph{monomial-stripped dyadic index} $\nu_{\mathrm{nm}}(Q) \in \Z_{\ge 0} \cup \{\infty\}$: writing $1 + \bar{Q} = y^\beta\,\bar{B}(y)$ in $\F_2[y_2, \dots, y_n]$ with $y_i \nmid \bar{B}$ for all $2 \le i \le n$, set $\nu_{\mathrm{nm}}(Q) := \infty$ if $\bar{B} = 1$ (i.e.\ $1 + \bar{Q}$ is a monomial) and otherwise
+\[
+  \nu_{\mathrm{nm}}(Q) \;:=\; \max\bigl\{ s \ge 0 \;:\; \bar{B} \in \F_2[y_2, \dots, y_n]^{2^s} \bigr\} \;=\; \min_{p_r \notin \{y_2, \dots, y_n\}} v_2(e_r).
+\]
+\item The \emph{$2$-adic support-exponent invariant} $\kappa(A) \in \Z_{\ge 0} \cup \{\infty\}$: choosing any $\alpha_0 \in \operatorname{supp}(\bar{A})$, set
+\begin{equation}
+\label{eq:kappa-A}
+  \kappa(A) \;:=\; \min_{\substack{\alpha \neq \alpha_0 \\ a_\alpha \neq 0}} \Bigl( v_2(a_\alpha) + \min_{2 \le i \le n} v_2(\alpha_i - \alpha_{0,i}) \Bigr)
+\end{equation}
+(with $\min \emptyset = \infty$ and $v_2(0) = \infty$).
+\end{enumerate}
+
+\begin{theorem}[General Artin--Schreier curved atlas $S_Q$ and exact failure-level classification]
+\label{thm:as-atlas}
+For every $n \ge 2$ and every $Q \in \Z_2[y_2, \dots, y_n]$ with $\bar{Q} \notin \{0, 1\}$, write $A := 1 + Q = \sum_\alpha a_\alpha y^\alpha$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textbf{(Exact $\Z_2$-automorphism and mod-$2$ equivalence.)} The map $F_Q(y_i) = y_i$, $F_Q(z) = (1+Q)^{-1}z$, $F_Q(x) = (1+Q)^{-2} u$ is an exact $\Z_2$-automorphism of $\widehat{S}_Q$ (PROVED). Under $\mathrm{R1\text{-}alg}$, its mod-$2$ reduction $f_Q$ induces an all-weights mod-$2$ equivalence $\Tot(\Psi_Q) : G^\star_X \xrightarrow{\sim} G^\star_U$ in $\GrDAlg_{\F_2[\bar{t}]}$ (CONDITIONAL on $\mathrm{R1\text{-}alg}$).
+\item \textbf{(Complete exact classification of the failure level $m_{\mathrm{fail}}(Q)$ --- PROVED.)} Define the \emph{failure level} $m_{\mathrm{fail}}(Q)$ to be the least $m \ge 1$ such that $J_{\log}^{(m)}(F_Q)$ does not have all its entries constant in $\Z/2^m\Z$ on $T_m(F_Q)$, and set $m_{\mathrm{fail}}(Q) = \infty$ if no such $m$ exists. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The invariant $\kappa(A)$ in~\eqref{eq:kappa-A} is independent of the choice of $\alpha_0 \in \operatorname{supp}(\bar{A})$, and the failure level is given exactly by
+\begin{equation}
+\label{eq:mfail-exact}
+  m_{\mathrm{fail}}(Q) \;=\; \kappa(1 + Q) + 2 \;\in\; \{2, 3, \dots\} \cup \{\infty\}.
+\end{equation}
+Moreover, for every $1 \le m < m_{\mathrm{fail}}(Q)$, the constant logarithmic Jacobian is $J_{\log}^{(m)}(F_Q) \equiv \bigl(\begin{smallmatrix} 1 & 0 \\ -2\alpha_0 & I_{n-1} \end{smallmatrix}\bigr) \pmod{2^m}$ (where $-2\alpha_0$ denotes the column $(-2\alpha_{0,2}, \dots, -2\alpha_{0,n})^T$).
+\item One always has the sharp inequalities
+\[
+  2 \;\le\; m_{\mathrm{fail}}(Q) \;=\; \kappa(1 + Q) + 2 \;\le\; \nu_{\mathrm{nm}}(Q) + 2,
+\]
+with $\nu_{\mathrm{nm}}(Q) = \nu(Q)$ whenever $y_i \nmid (1 + \bar{Q})$ for all $2 \le i \le n$. In particular:
+\begin{itemize}[leftmargin=1.5em]
+\item $m_{\mathrm{fail}}(Q) = 2 \iff \kappa(1 + Q) = 0 \iff \nu_{\mathrm{nm}}(Q) = 0$;
+\item $m_{\mathrm{fail}}(Q) = \infty \iff 1 + Q = c\,y^{\alpha_0}$ is a single monomial in $\Z_2[y_2, \dots, y_n]$ with $c \in \Z_2^\times$ (and $\alpha_0 \neq 0$).
+\end{itemize}
+\item The mod-$2$ ratio $f_Q(x)/u = (1+\bar{Q})^{-2}$ is a $2^m$-th power in $K^\times$ if and only if $m \le \nu(Q) + 1$, whereas the monomial-shifted Theorem~\ref{thm:2m-cartier}(1) ratio $f_Q(x)\,u^{-1} y^{2\alpha_0} = (y^{-\alpha_0}(1+\bar{Q}))^{-2}$ is a $2^m$-th power in $K^\times$ if and only if $m \le \nu_{\mathrm{nm}}(Q) + 1$.
+\item \textbf{(Witnesses of all regimes.)}
+  (i)~For the pure family $Q_{n,k} = (1+Y)^{2^{k-1}} - 1$, $\kappa(1+Q_{n,k}) = \nu_{\mathrm{nm}}(Q_{n,k}) = \nu(Q_{n,k}) = k - 1$ and $m_{\mathrm{fail}}(Q_{n,k}) = k + 1$.
+  (ii)~For the mixed lift $n = 2$, $1+Q = (1+y_2)^4(1+2y_2)$, $\nu(Q) = \nu_{\mathrm{nm}}(Q) = 2$ but $\kappa(1+Q) = 1$, so $m_{\mathrm{fail}}(Q) = 3 < 4 = \nu_{\mathrm{nm}}(Q) + 2$.
+  (iii)~For the monomial charts $n = 2$, $1+Q = c\,y_2^{\,e}$ ($c \in \Z_2^\times$, $e \ge 1$), $\nu(Q) = v_2(e)$ while $\kappa(1+Q) = \nu_{\mathrm{nm}}(Q) = \infty$, so $m_{\mathrm{fail}}(Q) = \infty$ (including $e = 1$, where $\nu(Q) = 0$ yet $J_{\log}^{(m)}(F_Q)$ is constant for every $m$).
+  (iv)~For the perturbed monomial $n = 2$, $1+Q = y_2^{\,e} + 2 y_2^{\,e+1}$ ($e \ge 1$), $\nu_{\mathrm{nm}}(Q) = \infty$ yet $\kappa(1+Q) = 1$, so $m_{\mathrm{fail}}(Q) = 3 < \infty$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows by the same exact calculation as Theorem~\ref{thm:snk}(2) and Theorem~\ref{thm:rigidity-tower}(1) with $A := 1 + Q(y)$.
+
+\emph{Proof of (2)(a).} First we check that $\kappa(A)$ does not depend on the choice of $\alpha_0 \in \operatorname{supp}(\bar{A})$. Write $\kappa_{\alpha_0}(A)$ for the right-hand side of~\eqref{eq:kappa-A}, and let $\alpha_0, \alpha_1 \in \operatorname{supp}(\bar{A})$. Put $d := \min_{2 \le i \le n} v_2(\alpha_{1,i} - \alpha_{0,i})$. If $\alpha_1 = \alpha_0$ there is nothing to show; otherwise taking $\alpha = \alpha_1$ (which has $v_2(a_{\alpha_1}) = 0$) in~\eqref{eq:kappa-A} gives $\kappa_{\alpha_0}(A) \le d$. For any $\alpha \neq \alpha_1$ with $a_\alpha \neq 0$ and any $2 \le i \le n$, the ultrametric inequality yields
+\[
+  v_2(\alpha_i - \alpha_{1,i}) \;=\; v_2\bigl((\alpha_i - \alpha_{0,i}) - (\alpha_{1,i} - \alpha_{0,i})\bigr) \;\ge\; \min\bigl(v_2(\alpha_i - \alpha_{0,i}),\, d\bigr).
+\]
+If $\alpha = \alpha_0$, then $v_2(a_{\alpha_0}) + v_2(\alpha_{0,i} - \alpha_{1,i}) \ge d \ge \kappa_{\alpha_0}(A)$ for every $i$. If $\alpha \neq \alpha_0$, then $\alpha$ enters the minimum defining $\kappa_{\alpha_0}(A)$, so $v_2(a_\alpha) + v_2(\alpha_i - \alpha_{0,i}) \ge v_2(a_\alpha) + \min_j v_2(\alpha_j - \alpha_{0,j}) \ge \kappa_{\alpha_0}(A)$ while $v_2(a_\alpha) + d \ge d \ge \kappa_{\alpha_0}(A)$; adding $v_2(a_\alpha)$ to the ultrametric bound therefore yields $v_2(a_\alpha) + v_2(\alpha_i - \alpha_{1,i}) \ge \min\bigl(v_2(a_\alpha) + v_2(\alpha_i - \alpha_{0,i}),\, v_2(a_\alpha) + d\bigr) \ge \kappa_{\alpha_0}(A)$ for every $i$. Hence $\kappa_{\alpha_1}(A) \ge \kappa_{\alpha_0}(A)$, and by symmetry $\kappa_{\alpha_1}(A) = \kappa_{\alpha_0}(A)$.
+
+Next, we verify that the natural map $(\Z/2^m\Z)[y_2, \dots, y_n] \to T_m(F_Q)$ is injective for every $m \ge 1$. Let $R_0 := \Z_2[x, y_2, \dots, y_n, z]/(z^2 + z - x Q(y))$. As a $\Z_2[x, y_2, \dots, y_n]$-module, $R_0$ is free of rank $2$ with basis $\{1, z\}$, so $R_0$ is flat over $\Z_2$ and $(\Z/2^m\Z)[y_2, \dots, y_n] \hookrightarrow R_0/2^m$ is injective. Modulo $2$, $z^2 + z - x\bar{Q}(y)$ is linear in $x$ with $\bar{Q}(y) \neq 0$ and $\gcd(\bar{Q}(y), z^2+z) = 1$ in $\F_2[y_2, \dots, y_n, z]$, so $R_0/2$ is an integral domain. Every element inverted to form $T_m(F_Q)$ from $R_0/2^m$---namely $1+2z$, $1+2z+Q$, $1+Q$, $u = x+z$, and $y_2, \dots, y_n$, followed by $F_Q(x) = A^{-2}u$ after inverting $A = 1+Q$---reduces modulo $2$ to a nonzero element of the domain $R_0/2$ (and its localization at $\bar{A}$, since $\bar{Q} \notin \{0, 1\}$). By flatness of $R_0$ over $\Z_2$ and induction on $m$, each of these elements is a non-zerodivisor in $R_0/2^m$, so the localization $R_0/2^m \to T_m(F_Q)$ is injective, and hence $(\Z/2^m\Z)[y_2, \dots, y_n] \hookrightarrow T_m(F_Q)$ is injective.
+
+Now compute $J_{\log}^{(m)}(F_Q)$ in the target framing $U = (u, y_2, \dots, y_n)$. Since $F_Q(x) = A^{-2} u$ and $F_Q(y_i) = y_i$, we have
+\[
+  \dd\log F_Q(x) \;=\; \dd\log u - 2\,\dd\log A \;=\; \dd\log u - \sum_{i=2}^n \frac{2\,y_i\,\partial_{y_i}A}{A}\,\dd\log y_i,
+  \qquad \dd\log F_Q(y_j) = \dd\log y_j.
+\]
+Because $A$ is a unit in $T_m(F_Q)$ and $(\Z/2^m\Z)[y_2, \dots, y_n] \hookrightarrow T_m(F_Q)$ is injective, $J_{\log}^{(m)}(F_Q)$ has all entries constant in $\Z/2^m\Z$ if and only if for each $i \in \{2, \dots, n\}$ there exists $c_i \in \Z/2^m\Z$ such that
+\[
+  -2\,y_i\,\partial_{y_i}A \;\equiv\; c_i\,A \pmod{2^m}
+  \qquad \text{in } (\Z/2^m\Z)[y_2, \dots, y_n].
+\]
+Comparing coefficients of $y^\alpha$ gives the equivalent system
+\begin{equation}
+\label{eq:coeff-system}
+  (2\alpha_i + c_i)\,a_\alpha \;\equiv\; 0 \pmod{2^m}
+  \qquad \forall \alpha \in \Z_{\ge 0}^{n-1},\; \forall i \in \{2, \dots, n\}.
+\end{equation}
+Fix any $\alpha_0 \in \operatorname{supp}(\bar{A})$, so $a_{\alpha_0} \in \Z_2^\times$. Setting $\alpha = \alpha_0$ in~\eqref{eq:coeff-system} uniquely forces $c_i \equiv -2\alpha_{0,i} \pmod{2^m}$ for every $i$. Substituting $c_i \equiv -2\alpha_{0,i}$ back into~\eqref{eq:coeff-system}, the system holds if and only if
+\[
+  2(\alpha_i - \alpha_{0,i})\,a_\alpha \;\equiv\; 0 \pmod{2^m}
+  \qquad \forall \alpha \neq \alpha_0 \text{ with } a_\alpha \neq 0,\; \forall i \in \{2, \dots, n\}.
+\]
+Since $v_2(2(\alpha_i - \alpha_{0,i})a_\alpha) = 1 + v_2(\alpha_i - \alpha_{0,i}) + v_2(a_\alpha)$, this holds if and only if $m \le 1 + \kappa(A)$. Consequently, the least $m \ge 1$ where constancy fails is $m_{\mathrm{fail}}(Q) = \kappa(A) + 2$, and for $1 \le m < m_{\mathrm{fail}}(Q)$ the constant first column of $J_{\log}^{(m)}(F_Q)$ is $(1, -2\alpha_{0,2}, \dots, -2\alpha_{0,n})^T \pmod{2^m}$.
+
+\emph{Proof of (2)(b).} Write $1 + \bar{Q} = y^\beta \bar{B}(y)$ with $y_i \nmid \bar{B}$ for all $2 \le i \le n$. We claim that
+\[
+  s \;:=\; \min_{\substack{\alpha \neq \alpha_0 \\ \alpha \in \operatorname{supp}(\bar{A})}} \min_{2 \le i \le n} v_2(\alpha_i - \alpha_{0,i})
+  \;=\; \nu_{\mathrm{nm}}(Q).
+\]
+If $\bar{B} = 1$, then $\operatorname{supp}(\bar{A}) = \{\beta\}$ is a singleton, so $s = \infty = \nu_{\mathrm{nm}}(Q)$. Suppose $\bar{B} \neq 1$. Notice $\operatorname{supp}(\bar{A}) = \beta + \operatorname{supp}(\bar{B})$, so replacing $\alpha$ by $\alpha - \beta$ leaves all differences $\alpha_i - \alpha_{0,i}$ unchanged and lets us work with $\operatorname{supp}(\bar{B})$. If $\bar{B} = \bar{C}^{2^t}$, then every $\gamma \in \operatorname{supp}(\bar{B})$ has $2^t \mid \gamma_i$, hence $2^t \mid (\gamma_i - \gamma_{0,i})$, giving $s \ge \nu_{\mathrm{nm}}(Q)$. Conversely, for each $2 \le i \le n$, since $y_i \nmid \bar{B}$ there exists $\gamma^{(i)} \in \operatorname{supp}(\bar{B})$ with $\gamma^{(i)}_i = 0$. If $\gamma^{(i)} = \gamma_0$, then $\gamma_{0,i} = 0$, so $2^s \mid \gamma_{0,i}$ holds trivially; if $\gamma^{(i)} \neq \gamma_0$, then by definition of $s$, $2^s \mid (\gamma^{(i)}_i - \gamma_{0,i}) = -\gamma_{0,i}$. In either case $2^s \mid \gamma_{0,i}$ for every $i$, and hence $2^s \mid \gamma_i$ for every $\gamma \in \operatorname{supp}(\bar{B})$ and every $i$. Thus $\bar{B} \in \F_2[y_2^{2^s}, \dots, y_n^{2^s}] = \F_2[y_2, \dots, y_n]^{2^s}$, giving $\nu_{\mathrm{nm}}(Q) \ge s$.
+
+Restricting the minimum in~\eqref{eq:kappa-A} to $\alpha \in \operatorname{supp}(\bar{A})$ (where $v_2(a_\alpha) = 0$) immediately gives $0 \le \kappa(A) \le s = \nu_{\mathrm{nm}}(Q)$, hence $2 \le m_{\mathrm{fail}}(Q) \le \nu_{\mathrm{nm}}(Q) + 2$. Because $v_2(a_\alpha) \ge 0$ and $v_2(\alpha_i - \alpha_{0,i}) \ge 0$, we have $\kappa(A) = 0$ if and only if some $\alpha \neq \alpha_0$ has BOTH $v_2(a_\alpha) = 0$ (i.e.\ $\alpha \in \operatorname{supp}(\bar{A})$) and $v_2(\alpha_i - \alpha_{0,i}) = 0$ for some $i$, which holds if and only if $s = \nu_{\mathrm{nm}}(Q) = 0$. Likewise $\kappa(A) = \infty$ if and only if the index set $\{\alpha \neq \alpha_0 : a_\alpha \neq 0\}$ in~\eqref{eq:kappa-A} is empty, i.e.\ $A = a_{\alpha_0} y^{\alpha_0}$ is a single monomial with $a_{\alpha_0} \in \Z_2^\times$ (and $\alpha_0 \neq 0$ since $\bar{A} \neq 1$).
+
+\emph{Proof of (2)(c).} In the UFD $\F_2[y_2, \dots, y_n]$, $f_Q(x)/u = (1+\bar{Q})^{-2} = \prod_r p_r^{-2e_r}$ is a $2^m$-th power in $K^\times$ if and only if $2^m \mid 2e_r$ for all $r$, i.e.\ $m \le \nu(Q) + 1$. For the shifted ratio $\lambda_1 := f_Q(x) u^{-1} y^{2\alpha_0} = (y^{\beta - \alpha_0} \bar{B})^{-2}$, we showed in~(2)(b) that $2^{\nu_{\mathrm{nm}}(Q)}$ divides every coordinate of $\alpha_0 - \beta$ as well as every exponent $e_r$ of the non-monomial factors of $\bar{B}$, while if $s' > \nu_{\mathrm{nm}}(Q)$ then $\bar{B}$ is not a $2^{s'}$-th power (and $y_i \nmid \bar{B}$). Hence $\lambda_1 \in (K^\times)^{2^m}$ if and only if $m \le \nu_{\mathrm{nm}}(Q) + 1$.
+
+\emph{Proof of (2)(d).}
+(i)~For $A = (1+Y)^{2^{k-1}} = \sum_{j=0}^{2^{k-1}} \binom{2^{k-1}}{j} Y^j$ with $\alpha_0 = 0$, the identity $j\binom{2^{k-1}}{j} = 2^{k-1}\binom{2^{k-1}-1}{j-1}$ gives $v_2(\binom{2^{k-1}}{j}) + v_2(j) = k - 1 + v_2(\binom{2^{k-1}-1}{j-1}) \ge k - 1$ for all $1 \le j \le 2^{k-1}$, with equality at $j = 1$ (and also at $j = 2^{k-1}$); thus $\kappa(A) = k - 1$ and $m_{\mathrm{fail}}(Q_{n,k}) = k + 1$. Modulo $2$, $\bar{A} = (1+Y)^{2^{k-1}} = 1 + Y^{2^{k-1}}$ with $1+Y$ irreducible (Theorem~\ref{thm:snk}(1)) and $y_i \nmid (1+Y)$ for all $i$, so $\nu(Q_{n,k}) = \nu_{\mathrm{nm}}(Q_{n,k}) = k - 1$.
+(ii)~For $A = (1+y_2)^4(1+2y_2) = 1 + 6y_2 + 14y_2^2 + 16y_2^3 + 9y_2^4 + 2y_2^5$, $\bar{A} = (1+y_2)^4$ gives $\nu(Q) = \nu_{\mathrm{nm}}(Q) = 2$, while taking $\alpha_0 = 0$ gives $v_2(6) + v_2(1) = 1$ at $\alpha = 1$ (and $\ge 1$ at all other $\alpha$), so $\kappa(A) = 1$ and $m_{\mathrm{fail}}(Q) = 3$.
+(iii)~For $A = c\,y_2^{\,e}$ ($c \in \Z_2^\times$, $e \ge 1$), $\kappa(A) = \infty$ and $2\,\dd\log A = 2e\,\dd\log y_2$, so $m_{\mathrm{fail}}(Q) = \infty$ while $\nu(Q) = v_2(e)$.
+(iv)~For $A = y_2^{\,e} + 2 y_2^{\,e+1}$, $\bar{A} = y_2^{\,e}$ gives $\nu_{\mathrm{nm}}(Q) = \infty$, while taking $\alpha_0 = e$ gives $\kappa(A) = v_2(2) + v_2((e+1) - e) = 1$, so $m_{\mathrm{fail}}(Q) = 3 < \infty$.
+\end{proof}
+
+The classification above is for one integral automorphism, the canonical lift $F_Q$. The next theorem concerns the supremum over all mod-$2$ automorphisms on one explicit family where $\kappa < \nu_{\mathrm{nm}}$. It does not replace Theorem~\ref{thm:as-atlas}(2).
+
+\begin{theorem}[All-automorphisms supremum on the mixed charts $A_s$ --- PROVED bounds]
+\label{thm:mixed-sup}
+Let $n = 2$ and, for $s \ge 1$,
+\[
+  A_s(y) = (1+y)^{2^s}(1+2y), \qquad Q_s = A_s - 1,
+\]
+with $S_{Q_s}$ the atlas algebra of this section. For $f \in \Aut_{\F_2}(S_{Q_s,0})$, define $m_{\mathrm{fail}}(f)$ to be the least $m \ge 1$ such that no lift of $f$ to an automorphism of $S_{Q_s}/2^m$ has constant log-Jacobian on its framed torus, and set $m_{\mathrm{fail}}(f) = \infty$ if no such $m$ exists. This is not the canonical invariant $m_{\mathrm{fail}}(Q_s)$ of Theorem~\ref{thm:as-atlas}(2): several integral lifts of one $f$ count toward one number. Let $f_Q$ be the mod-$2$ reduction of $F_{Q_s}$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textbf{(Canonical level --- PROVED.)} For every $s \ge 1$, $\kappa(A_s) = 1$, $\nu_{\mathrm{nm}}(Q_s) = s$, and $m_{\mathrm{fail}}(Q_s) = 3$. Thus $m_{\mathrm{fail}}(Q_s) = \kappa+2 < \nu_{\mathrm{nm}}+2$ for $s \ge 2$, while $s = 1$ has no gap.
+\item \textbf{(A longer lift of the same $f_Q$ --- PROVED.)} For every $s \ge 2$ there is an automorphism $F$ of $S_{Q_s}/8$ with $F \equiv f_Q \pmod 2$ and $J_{\log}^{(3)}(F) = I_2$. Hence $m_{\mathrm{fail}}(f_Q) \ge 4 > m_{\mathrm{fail}}(Q_s)$. The same formulas do not give a constant log-Jacobian modulo $16$.
+\item \textbf{(Ceiling for every automorphism --- PROVED.)} For every $s \ge 1$ and every $f \in \Aut_{\F_2}(S_{Q_s,0})$, $m_{\mathrm{fail}}(f) \le s+2 = \nu_{\mathrm{nm}}(Q_s)+2$.
+\item \textbf{(Supremum --- PROVED.)} $\sup_f m_{\mathrm{fail}}(f) = s+2$ for every $s \ge 1$ (Theorem~\ref{thm:sup-general} below).
+\item \textbf{(Inversion --- PROVED.)} $\Aut_{\F_2}\bigl(\F_2[y][(1+y)^{-1}]\bigr) = \{\mathrm{id},\, y \mapsto y/(1+y)\}$. The inversion has non-constant logarithmic derivative modulo $2$, so its failure level is $1$. It does not raise the supremum.
+\end{enumerate}
+\textbf{Not claimed.} Any ceiling statement for $n \ge 3$ beyond the lower bound of Remark~\ref{rem:n3}. On a monomial chart $1+Q = y$, Theorem~\ref{thm:as-atlas}(2)(d)(iii) already gives $m_{\mathrm{fail}}(Q) = \infty$, so the supremum is infinite for a different reason. No claim of the form ``zero tautologies'' is made.
+\end{theorem}
+
+\begin{proof}
+(1)~Modulo $2$, $(1+y)^{2^s} = 1+y^{2^s}$ and $1+2y \equiv 1$, so $\bar A_s = 1+y^{2^s}$. The mod-$2$ support is $\{0,2^s\}$. Stripping the constant monomial leaves exponent $2^s$, hence $\nu_{\mathrm{nm}}(Q_s) = s$. The two odd coefficients differ by $2^s$, and every other coefficient is even, so $\kappa(A_s) \ge 1$. For $s \ge 2$ the coefficient of $y$ is $2^s+2 = 2(2^{s-1}+1)$ with second factor odd, hence has valuation $1$, and $\kappa(A_s) = 1$. For $s = 1$, $A_1 = 1+4y+5y^2+2y^3$ and the exponent-$2$ term has valuation $0+v_2(2) = 1$. Theorem~\ref{thm:as-atlas}(2) gives $m_{\mathrm{fail}}(Q_s) = 3$. The case $s = 2$ is the witness already recorded in Theorem~\ref{thm:as-atlas}(2)(d)(ii).
+
+(2)~Write $D = (1+y)^{2^s}$, $Y = y^{2^s}$, and $a = Y/D$. Set $\rho = y(1+2a)$, $\sigma = y(1-2a+4a^2)$, and $\gamma = (1-4y)A_s^{-2}$. For $s \ge 1$ and $1 \le k \le 2^s$, $v_2\bigl(\binom{2^s}{k}\bigr) = s-v_2(k)$, where $s_2$ denotes the sum of binary digits. If $k = 2^r m$ with $m$ odd and $r < s$, the lowest bits of $m$ and of $2^{s-r}-m$ are both $1$ and the remaining bits are complementary, so $s_2(m)+s_2(2^{s-r}-m) = s-r+1$ and $s_2(k)+s_2(2^s-k) = s-r+1$. Legendre's count $v_2(n!) = n-s_2(n)$ therefore gives $v_2\bigl(\binom{2^s}{k}\bigr) = s-r$. At the endpoint $k = 2^s$ the binomial coefficient is $1$. Thus $v_2\bigl(\binom{2^s}{k}2^k\bigr) \ge s+1$, using $k \ge 2^{v_2(k)} \ge v_2(k)+1$ for $k < 2^s$ and valuation $2^s$ at the endpoint. For $s \ge 2$ every positive term of $(X+2Z)^{2^s}$ is divisible by $8$, in any $\Z/8\Z$-algebra. In particular $(1+\rho)^{2^s} \equiv D \pmod 8$ and $(D+2Y)^{2^s} \equiv D^{2^s} \pmod 8$ in $(\Z/8\Z)[y][D^{-1}]$. The second congruence is $\mu^{2^s} = 1$ for $\mu = 1+2a$. Combined with $D+2N = A_s + 4 y^{2^s+1}$, where $N/D = \rho$, one gets $A_s(\rho) \equiv A_s + 4 y^{2^s+1} \pmod 8$. The difference
+\[
+  \bigl(Q_s + 4 y^{2^s+1}\bigr) - (1+4y)Q_s = 4y\bigl(1+y^{2^s}-D\bigr) - 8y^2 D
+\]
+vanishes modulo $8$ because $1+y^{2^s}-D$ is a sum of even binomial coefficients. Hence $Q_s(\rho) \equiv (1+4y)Q_s \pmod 8$. Since $(1-4y)(1+4y) = 1$ in $\Z/8\Z[y]$, one has $\gamma = A_s^{-2} Q_s/Q_s(\rho)$. The opposite sign gives $Q_s(\sigma) \equiv (1-4y)Q_s \pmod 8$.
+
+Define $F(y) = \rho$, $F(z) = A_s^{-1} z$, $F(x) = \gamma\, u$, and
+\[
+  G(y) = \sigma, \quad G(z) = A_s(\sigma)\,z, \quad G(x) = A_s(\sigma)^2(1+4y)\,x - A_s(\sigma)\,z.
+\]
+The same binomial input gives $\sigma\circ\rho = \mathrm{id} = \rho\circ\sigma$ on $y$. From $\mu^{2^s} = 1$ and $(1+\rho)^{2^s} \equiv D$ one has $a(\rho) \equiv a$, hence $\mu(\rho) = \mu$ and $\sigma(\rho) = y$. In the other order $\sigma - y$ is divisible by $2$, so $(1+\sigma)^{2^s} \equiv D$ and $\sigma^{2^s} = y^{2^s}$, hence $a(\sigma) \equiv a$ and $\rho(\sigma) = y$. As an $(\Z/8\Z)[x,y]$-module the quotient by $z^2 + z - x Q_s$ is free on $\{1,z\}$. For $F(z) = b z$ and $F(x) = \gamma(x+z)$,
+\[
+  F(z)^2 + F(z) - F(x) Q_s(\rho) = x\bigl(b^2 Q_s - \gamma Q_s(\rho)\bigr) + z\bigl(b - b^2 - \gamma Q_s(\rho)\bigr).
+\]
+The choice $b = A_s^{-1}$ and $\gamma = (1-4y)A_s^{-2}$, together with $Q_s(\rho) \equiv (1+4y)Q_s$, kills both coefficients. The same matching with $Q_s(\sigma) \equiv (1-4y)Q_s$ shows that $G$ preserves the relation. In a commutative $\Z/8\Z$-algebra, if $uv_0 = 1+e$ with $e \in 2R$, then $e^3 = 0$ and $v_0(1-e+e^2)$ inverts $u$. Thus any element of $S_{Q_s}/8$ whose reduction is a unit of $S_{Q_s,0}$ is a unit. The images of $1+2z$, $1+2z+Q_s$, and $A_s$ under $F$ and under $G$ reduce to units, so both maps preserve the localization. The identity $4(\rho-y) = 0$ in this ring gives $F\circ G = \mathrm{id} = G\circ F$ on $x$ as well as on $y$ and $z$. Modulo $2$, $\rho \equiv y$ and $\gamma \equiv A_s^{-2}$, so $F$ lifts $f_Q$.
+
+For the log-Jacobian, $y a' = 2^s y^{2^s}/(1+y)^{2^s+1}$, so $2ya'$ is divisible by $2^{s+1}$. For $s \ge 2$ this is $0$ in $\Z/8\Z$, and $(1+2a)(1-2a+4a^2) = 1$, hence $\dd\log\rho = \dd\log y$. Likewise $2\,\dd\log A_s \equiv 4\,\dd y \pmod 8$ and $\dd\log(1-4y) \equiv -4\,\dd y \pmod 8$, so $\dd\log\gamma = 0$ and $\dd\log F(x) = \dd\log u$. Therefore $J_{\log}^{(3)}(F) = I_2$. Constancy modulo $8$ implies constancy modulo $4$ and modulo $2$, while part~(1) says the canonical integral lift fails at level $3$. Hence $m_{\mathrm{fail}}(f_Q) \ge 4$.
+
+The same $\rho$ is not a constant-log lift modulo $16$. For $s = 2$, already $\dd\log\rho$ fails to be constant modulo $16$. For $s \ge 3$, $2^{s+1}$ is divisible by $16$, so $\dd\log\rho = \dd\log y$ still holds modulo $16$, but $\dd\log(1-4y)$ cancels $2\,\dd\log A_s$ only modulo $8$. These are congruences in $(\Z/8\Z)[y][D^{-1}]$, not identities in $\Q(y)$.
+
+(3)~Modulo $2$, $Q_s \equiv y^{2^s}$ and $1+Q_s \equiv (1+y)^{2^s}$. The pure polynomial of $S^{(2,\,s+1)}$ is $(1+y)^{2^s}-1$, the same element of $\F_2[y]$. The pure algebra inverts $1+y$. The mixed algebra inverts $1+Q_s \equiv (1+y)^{2^s}$, hence inverts $1+y$, and $1+2z \equiv 1$. The framed special fibers, with the same $u = x+z$, therefore coincide. Steps~1--3 in the proof of Theorem~\ref{thm:snk}(3), at level $k = s+1$, use only this special fiber. They show that a constant log-Jacobian modulo $2^{s+2}$ forces $f(x) = (1+y)^{-2^{s+1}} u$ and $v_{1+y}(\lambda_1) = -2^{s+1}$, which is not divisible by $2^{s+2}$. Theorem~\ref{thm:2m-cartier}(1), applied on $S_{Q_s}$, produces those ratios from any such lift. Therefore no $f$ has a constant-log-Jacobian lift to $S_{Q_s}/2^{s+2}$, and $m_{\mathrm{fail}}(f) \le s+2$.
+
+(4)~This is the case $Q = Q_s$ of Theorem~\ref{thm:sup-general} below ($\nu_{\mathrm{nm}}(Q_s) = s$ by part~(1)). Parts~(2) and~(3) give the enclosure $4 \le \sup_f m_{\mathrm{fail}}(f) \le s+2$ for $s \ge 2$ directly; at $s = 1$ the canonical lift already satisfies $m_{\mathrm{fail}}(f_Q) = 3$ and the ceiling is $3$.
+
+(5)~The substitution $t = 1+y$ identifies $\F_2[y][(1+y)^{-1}]$ with $\F_2[t,t^{-1}]$. An automorphism sends $t$ to a unit of degree $\pm 1$, hence to $t^{\pm 1}$. For $\iota(y) = y/(1+y)$ one has $y\,\iota'/\iota = 1/(1+y)$, which is not constant in $\F_2$. Root matching in the proof cited in~(3) says that any $f$ whose Cartier ratios are $2^{s+2}$-th powers has $f(y) = y$ and the same ratio $f(x)/u$ as $f_Q$, up to the twin with constant term of $f(z)$ equal to $1$. That twin has the same ceiling. Theorem~\ref{thm:sup-ceiling} below shows it does not exceed the ceiling $s+2$.
+\end{proof}
+
+\providecommand{\End}{\operatorname{End}}\providecommand{\PGL}{\operatorname{PGL}}% not defined in Paper 3's preamble
+\subsection{All automorphisms, all charts: the supremum in dimension two}\label{sec:sup-general}
+
+\textbf{Conventions.} Let $n=2$, $Q\in\Z_2[y]$ with $\bar Q\notin\{0,1\}$ (so $\bar Q$ is non-constant), $A=1+Q$, $\bar A=1+\bar Q\in\F_2[y]$ (non-constant).
+Write $\bar A=y^{\beta}\prod_{r=1}^{R}\pi_r^{e_r}$ with $\beta\ge0$ and $\pi_r\ne y$ pairwise distinct irreducibles.
+Then $\nu:=\nu_{\mathrm{nm}}(Q)=\min_r v_2(e_r)$ (and $\nu=\infty$ iff $R=0$ iff $\bar A=y^\beta$, $\beta\ge1$), because $\bar B:=\bar A/y^\beta\in\F_2[y]^{2^s}$ iff all $e_r$ are divisible by $2^s$ (unique factorization).
+Put $C:=\Z_2[x,y]$, so $S_Q=\bigl(C[z]/(z^2+z-xQ)\bigr)[(1+2z)^{-1},(1+2z+Q)^{-1},A^{-1}]$, and
+$S_0:=S_Q/2=\F_2[x,y,z]/(z^2+z+x\bar Q)[\bar A^{-1}]$ (the three inverted elements reduce to $1,\bar A,\bar A$). This is a domain with $K=\Frac(S_0)=\F_2(y)(z)$, $x=(z^2+z)/\bar Q$, and
+$u:=x+z=z(z+\bar A)/\bar Q$.
+Let $f_Q\in\End_{\F_2}(S_0)$ be $y\mapsto y$, $z\mapsto\bar A^{-1}z$, $x\mapsto\bar A^{-2}u$ (an automorphism by Lemma~\ref{lem:hensel}(2)).
+For $f\in\Aut_{\F_2}(S_0)$ let $m_{\mathrm{fail}}(f)$ be as in Theorem~\ref{thm:mixed-sup}: the least $m\ge1$ such that no lift of $f$ to an automorphism of $S_Q/2^m$ has constant log-Jacobian (framings $X=(x,y)\to U=(u,y)$, convention $\dd\log F(x_j)=\sum_i J_{ij}\,\dd\log y_i$ with $(y_1,y_2)=(u,y)$); $m_{\mathrm{fail}}(f)=\infty$ if no such $m$ exists.
+Put $\sup(Q):=\sup_{f}m_{\mathrm{fail}}(f)$.
+We use Theorem~\ref{thm:2m-cartier}(1) (for $n=2$ it is also reproved below, Lemma~\ref{lem:cartier-n2}), and Theorem~\ref{thm:as-atlas}(2)(a),(b) only in the last sentence of Theorem~\ref{thm:sup-general} and in the canonical column of the table.
+
+\begin{lemma}[Shape of $\Aut_{\F_2}(S_0)$]\label{lem:shape}
+Let $f\in\Aut_{\F_2}(S_0)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item $f(y)\in\F_2(y)$, and $f|_{\F_2(y)}$ is a M\"obius map $g\in\PGL_2(\F_2)$.
+\item $f(z)=\alpha z+\beta'$ with $\alpha\in\F_2(y)^\times$, $\beta'\in\F_2(y)$.
+\item $f(x)=\bigl(f(z)^2+f(z)\bigr)/\bar Q(g(y))$.
+\item $S_0^\times=\{\prod_{\pi\mid\bar A}\pi^{k_\pi}\}\cong\Z^{\,R+[\beta>0]}$; in particular a prime $\pi\in\F_2[y]$ is a unit of $S_0$ iff $\pi\mid\bar A$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $R_0:=\F_2[y,(\bar Q\bar A)^{-1}]$. Since $x=(z^2+z)/\bar Q$, $S_0\subset R_0[z]$.
+(d) If $w\in S_0^\times$ then $w$ is a unit of the polynomial ring $R_0[z]$ over the domain $R_0$, so $w\in R_0^\times$, i.e.\ $w=\prod\pi^{k_\pi}$ over primes $\pi\mid\bar Q\bar A$. Suppose $k_\pi\ne0$ for some $\pi\nmid\bar A$. Let $y_0\in\overline{\F}_2$ be a root of $\pi$; then $\bar A(y_0)\ne0$, so the fibre $\overline{\F}_2[x,z]/(z^2+z+x\bar Q(y_0))$ of $S_0$ over $y_0$ is nonzero; let $p$ be a point in it. Distinct irreducibles over $\F_2$ have no common root, so in the local ring $\mathcal O_p$ every prime $\pi'\neq\pi$ is a unit while $\pi\in\mathfrak m_p$. Hence $w=\pi^{k_\pi}\cdot(\text{unit})$ lies in $\mathfrak m_p$ if $k_\pi>0$, and $w^{-1}$ does if $k_\pi<0$, contradicting $ww^{-1}=1$. Conversely each prime $\pi\mid\bar A$ divides the unit $\bar A$ of $S_0$, hence is a unit.
+(a) $\bar A\in S_0^\times$, so $f(\bar A)=\bar A(f(y))\in S_0^\times\subset\F_2(y)$ by (d). As $\bar A$ is non-constant, $f(y)$ is a root of the nonzero polynomial $\bar A(T)-\bar A(f(y))\in\F_2(y)[T]$, so it is algebraic over $\F_2(y)$; since $z$ is transcendental over $\F_2(y)$, $\F_2(y)$ is algebraically closed in $K$, so $f(y)\in\F_2(y)$. The same holds for $f^{-1}$, so $f$ restricts to an $\F_2$-automorphism of $\F_2(y)$, i.e.\ a M\"obius map.
+(b) Now $K=f(K)=\F_2(y)(f(z))$, so $f(z)=(az+b)/(cz+d)$ with $a,b,c,d\in\F_2(y)$, $ad\ne bc$. If $c\ne0$ then $f(z)=a/c+(b-ad/c)/(cz+d)\notin\F_2(y)[z]$, contradicting $f(z)\in S_0\subset R_0[z]$. So $c=0$.
+(c) Apply $f$ to $x\bar Q=z^2+z$.
+\end{proof}
+
+\begin{lemma}[Hensel lifts of $f_Q$]\label{lem:hensel}
+Let $\widehat B$ be the $2$-adic completion of $C[A^{-1}]$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $S_Q/2^m=\bigl(C/2^m\bigr)[A^{-1}][z]/(z^2+z-xQ)$ for every $m$; hence $\widehat S_Q=\widehat B\oplus\widehat Bz$ with $z^2+z=xQ$.
+\item $f_Q$ is an automorphism of $S_0$; its inverse is $g_Q:\ y\mapsto y,\ z\mapsto\bar Az,\ x\mapsto\bar A^2x+\bar Az$.
+\item Let $c\in\widehat B^\times$ with $c\equiv\bar A^{-2}\pmod2$. The system
+\[
+\text{(i)}\; r^2+r+s^2xQ=c\,xQ,\qquad \text{(ii)}\; s(1-s+2r)=c\,Q
+\]
+has a unique solution $(r,s)\in\widehat B^2$ with $(r,s)\equiv(0,\bar A^{-1})\pmod2$.
+\item $F_c:\ y\mapsto y,\ x\mapsto c\,u,\ z\mapsto r+sz$ is an automorphism of $\widehat S_Q$ lifting $f_Q$, and $\dd\log F_c(y)=\dd\log y$, $\dd\log F_c(x)=\dd\log u+\dd\log c$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Modulo $2$ the elements $1+2z$, $1+2z+Q=A+2z=A(1+2A^{-1}z)$ are $1+(\text{nilpotent})$ once $A$ is a unit, hence already units in $(C/2^m)[A^{-1}][z]/(z^2+z-xQ)$; inverting them changes nothing. This ring is free over $B_m:=(C/2^m)[A^{-1}]$ on $1,z$. Pass to the limit over $m$. (Note: $S_Q$ itself is \emph{not} $B_0\oplus B_0z$ with $B_0$ inverting the norms of $1+2z,\,1+2z+Q$; only the quotients and the completion are used.)
+(2) Using $z^2=z+x\bar Q$ in $S_0$: $f_Q(z)^2+f_Q(z)=\bar A^{-2}(z+x\bar Q)+\bar A^{-1}z=\bar A^{-2}\bar Q(x+z)=\bar Q\,f_Q(x)$, and $g_Q(z)^2+g_Q(z)=\bar A^2(z+x\bar Q)+\bar Az=\bar Q(\bar A^2x+\bar Az)=\bar Q\,g_Q(x)$ (use $\bar A^2+\bar A=\bar A\bar Q$). Both fix $\bar A$, so both are endomorphisms of $S_0$. On generators: $f_Q(g_Q(z))=\bar A\bar A^{-1}z=z$, $f_Q(g_Q(x))=\bar A^2\bar A^{-2}(x+z)+\bar A\bar A^{-1}z=x$, $g_Q(f_Q(z))=z$, $g_Q(f_Q(x))=\bar A^{-2}(\bar A^2x+\bar Az+\bar Az)=x$.
+(3) Using $z^2=xQ-z$: $(r+sz)^2+(r+sz)=(r^2+r+s^2xQ)+s(1-s+2r)z$ and $c(x+z)Q=c\,xQ+c\,Qz$; so (i),(ii) are the two coordinates (in the basis $1,z$) of $F_c(z)^2+F_c(z)=F_c(x)Q$. With $G=(G_1,G_2)$ the difference of the two sides of (i),(ii): $G(0,\bar A^{-1})\equiv0\pmod2$ (for (ii): $\bar A^{-1}+\bar A^{-2}-\bar A^{-2}\bar Q=\bar A^{-2}(\bar A+1+\bar Q)=0$), and
+$\partial(G_1,G_2)/\partial(r,s)=\bigl(\begin{smallmatrix}1+2r&2sxQ\\2s&1-2s+2r\end{smallmatrix}\bigr)\equiv I\pmod2$. Multivariate Hensel in the $2$-adically complete ring $\widehat B$ gives existence and uniqueness.
+(4) The images of $1+2z$, $1+2z+Q$, $A$ reduce mod $2$ to $1,\bar A,\bar A$, hence are units of $\widehat S_Q$; so $F_c$ is a well-defined endomorphism of $S_Q$ and, by continuity, of $\widehat S_Q$. Mod $2$ it is $f_Q$, an automorphism by (2). Hence $F_c$ is surjective modulo $2^m$ for every $m$ ($2$ is nilpotent), hence injective (a surjective endomorphism of a Noetherian ring is injective), hence bijective; pass to the limit. The log-derivative formulas are immediate from $F_c(y)=y$, $F_c(x)=cu$.
+\end{proof}
+
+\begin{proposition}[Lower bound]\label{prop:sup-lower}
+Write $\bar A=y^\beta\bar C^{2^\nu}$ ($\bar C=\prod\pi_r^{e_r/2^\nu}$; $\bar C=1$ if $\nu=\infty$), choose a lift $C_1\in\Z_2[y]$ of $\bar C$, and put $P:=y^\beta C_1^{2^\nu}$ (for $\nu=\infty$: $P:=y^\beta$) and $c:=P^{-2}\in\widehat B^\times$. Then $F:=F_c$ satisfies
+\[
+J^{(m)}_{\log}(F)=\begin{pmatrix}1&0\\-2\beta&1\end{pmatrix}\quad\text{for all }1\le m\le\nu+1\ (\text{all }m\text{ if }\nu=\infty).
+\]
+Hence $m_{\mathrm{fail}}(f_Q)\ge\nu+2$, and $m_{\mathrm{fail}}(f_Q)=\infty$ if $\bar A=y^\beta$.
+\end{proposition}
+\begin{proof}
+$y$ is a unit of $\widehat B$ when $\beta>0$ (it divides the unit $\bar A$ modulo $2$), $C_1$ is a unit ($\bar C\mid\bar A$), and $\bar P=\bar A$, so Lemma~\ref{lem:hensel} applies. Now $\dd\log c=-2\dd\log P=-2\beta\,\dd\log y-2^{\nu+1}\dd\log C_1$. For the framing $U=(u,y)$ the forms $\dd\log u,\dd\log y$ form a basis of the logarithmic differentials (as $\dd u=\frac{1+2z+Q}{1+2z}\dd x+\dots$ with $1+2z+Q$ a unit), and $\dd\log C_1=(yC_1'/C_1)\dd\log y$. In $\Omega^1_{T_m/(\Z/2^m)}$ with $m\le\nu+1$ the term $2^{\nu+1}\dd\log C_1$ vanishes. For $\nu=\infty$ it is absent and $\dd\log c=-2\beta\,\dd\log y$ exactly. With $\dd\log F(y)=\dd\log y$ and $\dd\log F(x)=\dd\log u+\dd\log c$ the matrix is as displayed.
+\end{proof}
+
+\begin{lemma}[$2^m$-power criterion for $n=2$ (second proof of Theorem~\ref{thm:2m-cartier}(1) in this case)]\label{lem:cartier-n2}
+Let $m\ge1$ and let $T$ be a flat $\Z/2^m$-algebra with $T_0:=T/2$ a domain, $K:=\Frac(T_0)=\F_2(y,z)$ for elements $y,z\in T$ with algebraically independent images. If $\Lambda\in T$ and $\dd\Lambda=0$ in $\Omega^1_{T/(\Z/2^m)}$, then $\Lambda\bmod2\in K^{2^m}$.
+\end{lemma}
+\begin{proof}
+\emph{Model ring.} Let $O$ be the $2$-adic completion of $\Z_2[Y,Z]_{(2)}$ and $O_m=O/2^m=(\Z/2^m)[Y,Z]_{(2)}$, so $O/2=\F_2(Y,Z)$. The map $O_m\to T_{(2)}$ ($Y\mapsto y$, $Z\mapsto z$; localization of $T$ at the prime $2T$) is defined because polynomials with nonzero reduction go to elements that are nonzero in $K$, hence units. Both rings are flat over $\Z/2^m$ with residue field $K$ and maximal ideal generated by $2$, so the map is an isomorphism on each graded piece $2^kO_m/2^{k+1}O_m\to2^kT_{(2)}/2^{k+1}T_{(2)}$ and hence an isomorphism. As $\Omega^1_{O_m/(\Z/2^m)}$ is free on $\dd Y,\dd Z$, the image of $\Lambda$ in $O_m$ has both partial derivatives equal to $0$; lift it to $\Lambda\in O$ with $\partial_Y\Lambda,\partial_Z\Lambda\in2^mO$. It suffices to prove:
+
+\smallskip\noindent$(\mathrm C_m)$\ \emph{if $\Lambda\in O$ and $\partial_Y\Lambda,\partial_Z\Lambda\in 2^mO$, then $\Lambda\bmod2\in(O/2)^{2^m}$.}
+
+\smallskip\noindent For $m=0$ there is nothing to prove; let $m\ge1$ and assume $(\mathrm C_{m-1})$.
+
+\emph{Frobenius lift.} Let $\varphi:O\to O$ be the extension to the localization and completion of $g(Y,Z)\mapsto g(Y^2,Z^2)$. Then $\varphi(g)\equiv g^2\pmod2$, $\partial_Y\varphi(g)=2Y\varphi(\partial_Yg)$, $\partial_Z\varphi(g)=2Z\varphi(\partial_Zg)$, and $\varphi(g)\in2^kO\Rightarrow g\in2^kO$ (induct on $k$, using that Frobenius is injective on $O/2$). Since $O/2=\F_2(Y,Z)$ is free over $\varphi(O)/2=(O/2)^2$ on $Y^aZ^b$ ($a,b\in\{0,1\}$), $O$ is $2$-adically complete and torsion free, Nakayama gives: $O=\bigoplus_{a,b\in\{0,1\}}Y^aZ^b\varphi(O)$.
+
+\emph{Expansion.} Write $\Lambda=\sum_{a,b}Y^aZ^b\varphi(\lambda_{ab})$. Using $Y^2=\varphi(Y)$, $Z^2=\varphi(Z)$,
+\begin{align*}
+\partial_Y\Lambda&=\sum_{b}Z^b\,\varphi\bigl(\lambda_{1b}+2Y\partial_Y\lambda_{1b}\bigr)+\sum_bYZ^b\cdot2\varphi(\partial_Y\lambda_{0b}),\\
+\partial_Z\Lambda&=\sum_{a}Y^a\,\varphi\bigl(\lambda_{a1}+2Z\partial_Z\lambda_{a1}\bigr)+\sum_aY^aZ\cdot2\varphi(\partial_Z\lambda_{a0}),
+\end{align*}
+which are the expansions in the basis. Since $2^mO=\bigoplus Y^aZ^b\,2^m\varphi(O)$, the hypotheses give
+$\lambda_{1b}+2Y\partial_Y\lambda_{1b}\in2^mO$, $\partial_Y\lambda_{0b}\in2^{m-1}O$, $\lambda_{a1}+2Z\partial_Z\lambda_{a1}\in2^mO$, $\partial_Z\lambda_{a0}\in2^{m-1}O$ for all $a,b$.
+
+\emph{Claim:} if $\mu+2Y\partial_Y\mu\in2^kO$ then $\mu\in2^kO$ (same with $Z$). Induct on $k$: reducing mod $2$ gives $\mu\in2O$, $\mu=2\mu'$, and then $2(\mu'+2Y\partial_Y\mu')\in2^kO$; as $O$ is torsion free, $\mu'+2Y\partial_Y\mu'\in2^{k-1}O$, so $\mu'\in2^{k-1}O$.
+
+Hence $\lambda_{10},\lambda_{11},\lambda_{01}\in2^mO\subset2O$, so $\Lambda\equiv\varphi(\lambda_{00})\equiv\lambda_{00}^2\pmod2$, and $\partial_Y\lambda_{00},\partial_Z\lambda_{00}\in2^{m-1}O$. By $(\mathrm C_{m-1})$, $\lambda_{00}\equiv\nu^{2^{m-1}}\pmod2$, so $\Lambda\equiv\nu^{2^m}\pmod 2$.
+\end{proof}
+
+\begin{theorem}[Ceiling for every automorphism]\label{thm:sup-ceiling}
+Let $f\in\Aut_{\F_2}(S_0)$ and $m\ge1$, and suppose some lift of $f$ to an automorphism of $S_Q/2^m$ has constant log-Jacobian $M=(m_{ij})\in\GL_2(\Z/2^m)$. Then
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item $f(y)\in\{y,\,y^{-1}\}$, and $f(y)=y^{-1}$ forces $y\mid\bar A$;
+\item $f(z)=\bar A^{-1}z+\epsilon$ with $\epsilon\in\{0,1\}$, $m_{11}\equiv1$, $m_{12}\equiv0$, $m_{22}\equiv\pm1$;
+\item $m\le\nu+1$ (no condition if $\nu=\infty$).
+\end{enumerate}
+In particular $m_{\mathrm{fail}}(f)\le\nu+2$ for every $f$, and $m_{\mathrm{fail}}(f)=1$ unless $f(y)\in\{y,y^{-1}\}$ and $f(z)=\bar A^{-1}z+\epsilon$.
+\end{theorem}
+\begin{proof}
+Let $F$ be the lift and $T=T_m(F)$. For $j=1,2$ the unit $\Lambda_j:=F(x_j)\prod_iy_i^{-\tilde m_{ij}}$ ($(x_1,x_2)=(x,y)$, $(y_1,y_2)=(u,y)$, $\tilde m_{ij}\in\Z$ lifts of $m_{ij}$) has $\dd\log\Lambda_j=0$, so $\dd\Lambda_j=0$. By Theorem~\ref{thm:2m-cartier}(1) (for $n=2$ also Lemma~\ref{lem:cartier-n2}, applied to $T$, $y$, $z$) the reductions $\lambda_1=f(x)u^{-\tilde m_{11}}y^{-\tilde m_{21}}$ and $\lambda_2=f(y)u^{-\tilde m_{12}}y^{-\tilde m_{22}}$ lie in $(K^\times)^{2^m}$. Let $K_y=\F_2(y)$; $K_y[z]$ is a PID. If $w\in(K^\times)^{2^m}$ then the exponent of every monic irreducible $\pi(z)\in K_y[z]$ in $w$ is divisible by $2^m$, and $(K^\times)^{2^m}\cap K_y=(K_y^\times)^{2^m}$ ($K_y$ is algebraically closed in $K$).
+By Lemma~\ref{lem:shape}, $f(y)=g(y)$, $f(z)=\alpha z+\beta'$, $f(x)=\alpha^2(z+\zeta_0)(z+\zeta_1)/\bar Q(g)$ with $\zeta_0=\beta'/\alpha$, $\zeta_1=(\beta'+1)/\alpha$, $\zeta_0\ne\zeta_1$. Moreover $u=z(z+\bar A)/\bar Q$ has the two distinct roots $0,\bar A$.
+\emph{Root matching.} The exponent of $z+\zeta_0$ in $\lambda_1$ is $1-\tilde m_{11}[\zeta_0\in\{0,\bar A\}]$. If $\zeta_0\notin\{0,\bar A\}$ it equals $1\not\equiv0\pmod{2^m}$; so $\zeta_0\in\{0,\bar A\}$, likewise $\zeta_1$, hence $\{\zeta_0,\zeta_1\}=\{0,\bar A\}$. Then $\zeta_0+\zeta_1=1/\alpha=\bar A$, so $\alpha=\bar A^{-1}$, and $\beta'=\alpha\zeta_0\in\{0,1\}$. The exponent of $z$ is then $1-\tilde m_{11}\equiv0$. The exponent of $z$ in $\lambda_2$ is $-\tilde m_{12}\equiv0$. This is (2) except for $m_{22}$.
+\emph{The base.} Since $2^m\mid \tilde m_{12}$, $\lambda_2\equiv g(y)y^{-\tilde m_{22}}$ modulo $2^m$-th powers, so $g(y)y^{-\tilde m_{22}}\in(K_y^\times)^{2^m}$. The only primes occurring in $g\in\PGL_2(\F_2)$ are $y$ and $y+1$, and $g\in\{y,\,y+1,\,y^{-1},\,(y+1)^{-1},\,y/(y+1),\,(y+1)/y\}$ has $v_{y+1}(g)=0$ only for $g\in\{y,y^{-1}\}$; the condition $v_{y+1}\equiv0\pmod{2^m}$ with $m\ge1$ leaves exactly these two, with $m_{22}\equiv\pm1$ (this finite step is checked in \texttt{p3\_sup\_check.py}). If $f(y)=y^{-1}\in S_0$ then $y\in S_0^\times$, so $y\mid\bar A$ by Lemma~\ref{lem:shape}(d). This is (1).
+\emph{The exponent.} Now $f(z)^2+f(z)=\bar A^{-2}\bar Q\,u$ (use $\epsilon^2+\epsilon=0$ and $\bar A+1=\bar Q$), so $f(x)=\bar A^{-2}\,\frac{\bar Q}{\bar Q(g)}\,u$ and, as $2^m\mid \tilde m_{11}-1$,
+\[
+\lambda_1\equiv\bar A^{-2}\,\frac{\bar Q(y)}{\bar Q(g(y))}\,y^{-\tilde m_{21}}\pmod{(K^\times)^{2^m}},\qquad\text{so this element of }K_y\text{ lies in }(K_y^\times)^{2^m}.
+\]
+Let $\pi\ne y$ be a prime of $\F_2[y]$ dividing $\bar A$ (if there is none, $\nu=\infty$ and nothing is to be proved). Then $v_\pi(\bar Q)=0$ because $\bar Q=1+\bar A$. If $g=\mathrm{id}$ also $v_\pi(\bar Q(g))=0$. If $g=y^{-1}$: $f(\bar A)=\bar A(y^{-1})\in S_0^\times\cap\F_2(y)$ is a product of primes dividing $\bar A$ (Lemma~\ref{lem:shape}(d)); it has no pole on $\mathbb G_m$, so its zeros there are roots of $\bar A$; thus $y_1\mapsto y_1^{-1}$ maps the finite set of nonzero roots of $\bar A$ into itself, hence onto itself. For a root $y_0$ of $\pi$ this gives $\bar A(y_0^{-1})=0$, so $\bar Q(y_0^{-1})=1\ne0$ and $v_\pi(\bar Q(y^{-1}))=0$. In both cases $v_\pi$ of the displayed element is $-2e_\pi$, so $2^m\mid 2e_\pi$, i.e.\ $m\le1+v_2(e_\pi)$. Minimizing over $\pi$ gives $m\le1+\nu$.
+\emph{Last sentence.} If $f$ has no constant-log lift at level $1$, then $m_{\mathrm{fail}}(f)=1$ by definition. If it has one, (1)--(2) apply with $m=1$ and give the stated shape of $f$. If $m_{\mathrm{fail}}(f)\ge\nu+3$ there would be a constant-log lift at level $\nu+2$, and (3) would give $\nu+2\le\nu+1$; so $m_{\mathrm{fail}}(f)\le\nu+2$.
+\end{proof}
+
+\begin{theorem}[Supremum in dimension two]\label{thm:sup-general}
+For every $Q\in\Z_2[y]$ with $\bar Q\notin\{0,1\}$,
+\[
+\sup_{f\in\Aut_{\F_2}(S_{Q,0})}m_{\mathrm{fail}}(f)=\nu_{\mathrm{nm}}(Q)+2\qquad(\infty+2=\infty),
+\]
+the supremum is attained by $f_Q$, and it depends on $\bar Q$ alone. It is infinite iff $\bar A=y^\beta$. The canonical level $m_{\mathrm{fail}}(Q)=\kappa(1+Q)+2$ equals the supremum iff $\kappa(1+Q)=\nu_{\mathrm{nm}}(Q)$.
+\end{theorem}
+\begin{proof}
+Proposition~\ref{prop:sup-lower} gives $m_{\mathrm{fail}}(f_Q)\ge\nu+2$ and Theorem~\ref{thm:sup-ceiling} gives $m_{\mathrm{fail}}(f)\le\nu+2$ for all $f$. The last sentence is Theorem~\ref{thm:as-atlas}.
+\end{proof}
+
+\begin{corollary}[Reconciliation]\label{cor:sup-table}
+\begin{center}\small
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+chart & $\nu_{\mathrm{nm}}$ & $\kappa$ & canonical $m_{\mathrm{fail}}$ & $\sup$ & status\\
+\midrule
+pure $(1+y)^{2^{k-1}}$ & $k-1$ & $k-1$ & $k+1$ & $k+1$ & proved (Thm.~\ref{thm:snk})\\
+mixed $A_1$ & $1$ & $1$ & $3$ & $3$ & proved\\
+mixed $A_2$ & $2$ & $1$ & $3$ & $4$ & proved\\
+mixed $A_s$, $s\ge3$ & $s$ & $1$ & $3$ & $s+2$ & \textbf{proved here}\\
+$c\,y^{e}$ & $\infty$ & $\infty$ & $\infty$ & $\infty$ & proved (canonical)\\
+$y^{e}+2y^{e+1}$ (e.g.\ $y+2y^2$) & $\infty$ & $1$ & $3$ & $\infty$ & \textbf{proved here}\\
+$(1+y)^4(1+y+y^2)^4(1+2y)$ & $2$ & $1$ & $3$ & $4$ & two prime factors\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular ``$\sup=\kappa+3$'' is false for every $s\ge3$ (there $\kappa+3=4<s+2$) and for $y+2y^2$ ($\kappa+3=4<\infty$); it agrees with the truth only for $A_2$.
+\end{corollary}
+
+\begin{remark}[The one-line counterexample $1+Q=y+2y^2$]\label{rem:grok}
+Here $P=y$, $c=y^{-2}$, $F(x)=y^{-2}u$ and $J_{\log}=\bigl(\begin{smallmatrix}1&0\\-2&1\end{smallmatrix}\bigr)$ for \emph{all} $m$, so $m_{\mathrm{fail}}(f_Q)=\infty=\nu_{\mathrm{nm}}+2$. This is consistent with the lower bound $\sup\ge\nu_{\mathrm{nm}}+2$ and refutes $\sup=\kappa+3$.
+The shape ``$F(z)=y^{-1}z+\delta$ with $F(x)=y^{-2}u$'' has two readings.
+(a) $\delta\in\widehat B$ (a shift by an element of the base, no $z$-term): then it is \emph{not} an endomorphism for any $\delta$. Indeed (ii) with $s=y^{-1}$, $c=y^{-2}$ reads $2y\delta=Q-y+1=2y^2$, so $\delta=y$ ($\widehat B$ is $2$-torsion free), and then (i) reads $\delta^2+\delta=0$, i.e.\ $y^2+y=0$, which is false.
+(b) $\delta\in\widehat S_Q$ (the $z$-coefficient of $F(z)$ may differ from $y^{-1}$): then $\delta=r+(s-y^{-1})z$ for the Hensel solution $(r,s)$ of Lemma~\ref{lem:hensel}(3), which exists and is unique among $\delta\equiv0\pmod2$ (the class $\delta\equiv1$ gives $\epsilon=1$). Explicitly modulo $8$
+\[
+s=\frac{5+6y}{y},\quad r=\frac{4x(1+y^2)}{y},\qquad \delta\equiv\frac{4x(1+y^2)}{y}+\Bigl(\frac4y+6\Bigr)z,\qquad\text{so }\delta\equiv2z\pmod4,
+\]
+with $F(x)=y^{-2}u$ and $F(y)=y$. This satisfies (i) and (ii) modulo $8$, checked by hand and in the generic multiplication of $\widehat B\oplus\widehat Bz$ by \texttt{p3\_sup\_check.py}. Thus the statement ``$\delta$ exists and is unique'' is true in reading (b) and false in reading (a); in both, $F$ has the exact Jacobian above and $m_{\mathrm{fail}}=\infty$.
+\end{remark}
+
+\begin{remark}[An automorphism moving $y$]\label{rem:inv}
+The case $f(y)=y^{-1}$ of Theorem~\ref{thm:sup-ceiling} occurs: for $\bar A=y(1+y)$ ($\bar Q=1+y+y^2$, $\nu=0$) the assignment $f:\ y\mapsto y^{-1}$, $z\mapsto\bar A^{-1}z$, $x\mapsto(1+y)^{-2}u$ is an endomorphism of $S_0$ (use $y^2\bar Q(y^{-1})=\bar Q(y)$, so $f(x)=\bar A^{-2}\bar Q\,u/\bar Q(y^{-1})=(1+y)^{-2}u$, and $f(\bar A)=y^{-2}(1+y)$ is a unit). It is surjective: $f(S_0)$ contains $y=f(y^{-1})$, $y^{-1}=f(y)$, $1+y=y\cdot f(1+y)$ (as $f(1+y)=y^{-1}(1+y)$) and $(1+y)^{-1}=y^{-1}f\bigl((1+y)^{-1}\bigr)$ (as $f((1+y)^{-1})=y(1+y)^{-1}$), hence $\bar A^{\pm1}$, $z=\bar Af(z)$, $u=(1+y)^2f(x)$ and $x=u+z$, i.e.\ it contains all generators of $S_0$; a surjective endomorphism of a Noetherian ring is injective. Its log-Jacobian is $I_2$ modulo $2$ and its failure level is $2=\nu+2$: it does not exceed the ceiling.
+\end{remark}
+
+\begin{remark}[$n\ge3$]\label{rem:n3}
+Lemma~\ref{lem:hensel} and Proposition~\ref{prop:sup-lower} hold verbatim for $n\ge3$ with $y^\beta$ a multi-monomial, $\bar A=y^\beta\bar C^{2^\nu}$ and $J_{\log}=\bigl(\begin{smallmatrix}1&0\\-2\beta&I_{n-1}\end{smallmatrix}\bigr)$, giving $\sup\ge\nu_{\mathrm{nm}}+2$ for all $n\ge2$ (not machine-checked for $n\ge3$). The ceiling is \emph{not} claimed for $n\ge3$: Lemma~\ref{lem:shape}(a) used that the base field $\F_2(y)$ has automorphism group $\PGL_2(\F_2)$ and is algebraically closed in $K$.
+\end{remark}
+
+\begin{remark}[Status of each step]\label{rem:status}
+\emph{Machine-checked} (\texttt{p3\_sup\_check.py}, exact arithmetic): relations (i),(ii) hold exactly modulo $2^{M}$ for the Hensel lifts on the pure chart $(1+y)^4$ and on the charts $A_1,\dots,A_5$, $y+2y^2$, $y^2(1+2y)$, two two-factor charts and $y^3(1+y)^4(1+2y)$, with $F\equiv f_Q\pmod2$, an independent numeric test in $\mathrm{GR}(2^M,2)$, and the same relation recomputed in the generic multiplication of $B\oplus Bz$; $f_Q$ and $g_Q$ are mutually inverse endomorphisms of $S_0$ on each chart; the first column $-2yP'/P$ is constant exactly up to level $\nu+1$ and not at $\nu+2$; $\kappa$, $\nu_{\mathrm{nm}}$ and the canonical level $\kappa+2$ computed directly; the finite $\PGL_2(\F_2)$ step; root matching over $\mathrm{GF}(64)$; the explicit mod-$8$ formulas of Remark~\ref{rem:grok}, both readings; the $y\mapsto y^{-1}$ identities of Remark~\ref{rem:inv}; and a finite test of the exponent indexing of Lemma~\ref{lem:cartier-n2} (all solutions of $\dd(P/S)=0$ in small families, $m=2$ in two variables and $m=3$ in one).
+\emph{Proved in the text, not machine-checked}: Lemma~\ref{lem:shape}, the Hensel and Nakayama arguments, Lemma~\ref{lem:cartier-n2} (general case), the valuation and root-matching steps of Theorem~\ref{thm:sup-ceiling}.
+\emph{Used from above as stated}: Theorem~\ref{thm:2m-cartier}(1) (its proof, a closed-point expansion, was re-read; for $n=2$ Lemma~\ref{lem:cartier-n2} gives a second proof) and Theorem~\ref{thm:as-atlas}(2)(a),(b) (only for the canonical column; recomputed directly on the charts above).
+\end{remark}
+
+% ============================================================================
+\section{Beyond Artin--Schreier Hypersurfaces: Non-Rational Higher-Genus Smooth Curved $\Z_2$-Curves}
+\label{sec:elliptic}
+% ============================================================================
+
+Every example in Paper~2 and Sections~\ref{sec:snk}--\ref{sec:mahler-atlas} is rational (of relative dimension $n \ge 2$). We now extend the full $\Aut_{\F_2}(S_0)$ valuation classification and operadic rigidity dichotomy to \textbf{non-rational, higher-genus ($g \ge 1$) smooth $\Z_2$-curves} of relative dimension $n = 1$.
+
+For any integer $g \ge 1$, consider the smooth projective hyperelliptic curve over $\Z_2$ with affine model
+\[
+  C_g \;:\; w^2 + w \;=\; t^{2g+1}.
+\]
+Because $2g + 1$ is odd (hence a unit in $\Z_2$), $\partial_w(w^2 + w - t^{2g+1}) = 1 + 2w$ and $\partial_t(w^2 + w - t^{2g+1}) = -(2g+1)t^{2g}$ have no common zeros on $C_{g,0} := C_g \times_{\Z_2} \F_2$, so $C_{g,0}$ is a smooth projective curve of genus $g$ over $\F_2$ with a single point $\infty$ at infinity and two affine points $P_0 = (0,0)$, $P_1 = (0,1)$ over $t = 0$. At $g = 1$, $E := C_1 : w^2 + w = t^3$ is the supersingular elliptic curve over $\Z_2$ ($\Delta = -27 \in \Z_2^\times$) with $E_0(\F_2) = \{\infty, P_0, P_1\} \cong \Z/3\Z$.
+
+Define the smooth affine $\Z_2$-algebra
+\[
+  S_{C_g} \;:=\; \Bigl(\Z_2[t, w]/(w^2 + w - t^{2g+1})\Bigr)\Bigl[t^{-1},\, (1+2w)^{-1}\Bigr],
+  \qquad \widehat{S}_{C_g} \;:=\; (S_{C_g})^\wedge_2,
+\]
+with $1$-dimensional admissible \'etale framings $X := (t)$ and $U := (w)$. Note that $w(w+1) = t^{2g+1} \in S_{C_g}^\times$, so both $w$ and $w + 1$ are automatically units in $S_{C_g}$, and the mod-$2$ reduction is $S_{C_g,0} := S_{C_g}/2 = \cO(C_{g,0} \setminus \{\infty, P_0, P_1\})$. At $g = 1$, we also invert $u_1 := 1 - 2w/t^3 \equiv 1 \pmod 2$ and $u_2 := 1 - 2(w+1)^2/t^3 \equiv 1 \pmod 2$ in $S_E := S_{C_1}[u_1^{-1}, u_2^{-1}]$ (leaving $\widehat{S}_E = \widehat{S}_{C_1}$ and $S_{E,0} = S_{C_1,0}$ unchanged).
+
+\begin{theorem}[Non-rational genus-$1$ elliptic dichotomy and higher-genus mod-$4$ obstruction]
+\label{thm:elliptic-higher-genus}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item \textbf{(Exact order-$3$ elliptic automorphism and $W_2(\F_4)$ witness at $g = 1$ --- PROVED.)} On $S_E$ ($w^2 + w = t^3$), the assignments
+\begin{equation}
+\label{eq:FE-def}
+  F_E(t) \;=\; -\frac{w}{t^2}, \qquad F_E(w) \;=\; -\frac{w}{t^3}
+\end{equation}
+define an exact order-$3$ $\Z_2$-algebra automorphism $F_E \in \Aut_{\Z_2}(S_E)$ (translation by the $\Z_2$-point $P_0 = (0,0)$ on $E$), with $F_E^2(t) = (w+1)/t^2$ and $F_E^2(w) = -(w+1)^2/t^3$. Modulo $2$, $f_E(t) = t^{-2} w$ is a unit square times $w$; over $\Z_2$,
+\[
+  \dd\log F_E(t) \;=\; \frac{1 - w}{3(1 + w)}\,\dd\log w,
+\]
+which at the $W_2(\F_4)$-point $P = (t, w) = (\omega,\, 1 - \omega)$ ($\omega^2 + \omega + 1 = 0$) evaluates to $J_{\log}^{(2)}(F_E)(P) = 3 + 2\omega \notin \Z/4\Z$.
+\item \textbf{(All-weights mod-$2$ equivalence on $\widehat{S}_E$ --- CONDITIONAL on $\mathrm{R1\text{-}alg}$.)} Under $\mathrm{R1\text{-}alg}$, $f_E$ induces an unnormalized all-weights equivalence $\Tot(\Psi_E) : G^\star_X \xrightarrow{\sim} G^\star_U$ in $\GrDAlg_{\F_2[\bar{t}]}$.
+\item \textbf{(Full $\Aut_{\F_2}(S_{C_g,0})$ mod-$4$ obstruction for every genus $g \ge 1$ --- PROVED.)} For every genus $g \ge 1$, there is \textbf{no} automorphism $F \in \Aut_{\Z/4}(\widehat{S}_{C_g}/4)$ (lifting any $f \in \Aut_{\F_2}(S_{C_g,0})$) whose mod-$4$ logarithmic Jacobian $J_{\log}^{(2)}(F)$ is constant in $\GL_1(\Z/4\Z) = \{1, 3\}$.
+\item \textbf{(Mod-$4$ operadic rigidity on $\widehat{S}_{C_g}$ for all $g \ge 1$ --- CONDITIONAL on $\mathrm{R1\text{-}alg}$, plus \emph{DAG~XIII} for $\E_\infty$.)} For every $g \ge 1$, over $(\Z/4)\llbracket t\rrbracket$ we have $\Equiv_{\FilAlg_{\E_2}^{\mathrm{aug}}((\Z/4)\llbracket t\rrbracket)}(F^\star_X/4, F^\star_U/4) = \varnothing$ (under $\mathrm{R1\text{-}alg}$ alone) and $\Equiv_{\FilAlg_{\E_\infty}((\Z/4)\llbracket t\rrbracket)}(F^\star_X/4, F^\star_U/4) = \varnothing$ (under $\mathrm{R1\text{-}alg}$ and~\cite[Theorem~2.6.13]{DAGXIII}). In particular, $\widehat{S}_E$ ($g = 1$, $n = 1$) exhibits a sharp $1$-dimensional non-rational mod-$2$ versus mod-$4$ operadic rigidity dichotomy.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Using $w^2 = t^3 - w$, we compute directly over $\Z_2$:
+\[
+  F_E(w)^2 + F_E(w) \;=\; \frac{w^2 - w t^3}{t^6} \;=\; \frac{t^3 - w - w t^3}{t^6},
+  \qquad
+  F_E(t)^3 \;=\; -\frac{w^3}{t^6} \;=\; -\frac{w(t^3 - w)}{t^6} \;=\; \frac{t^3 - w - w t^3}{t^6},
+\]
+so $F_E$ preserves $w^2 + w - t^3 = 0$. Furthermore $F_E(t) = -w/t^2$ is a unit (as $w, t \in S_E^\times$), $F_E(1 + 2w) = u_1$, $F_E(u_1) = u_2$, and $F_E(u_2) = 1 + 2w$, with $F_E^3 = \mathrm{id}$. Differentiating $w^2 + w = t^3$ gives $(2w + 1)\,\dd w = 3t^2\,\dd t$, hence $\dd\log t = \frac{2w+1}{3t^3}\,\dd w = \frac{2w+1}{3(w+1)}\,\dd\log w$, and therefore
+\[
+  \dd\log F_E(t) \;=\; \dd\log w - 2\,\dd\log t \;=\; \left(1 - \frac{4w + 2}{3(w + 1)}\right)\dd\log w \;=\; \frac{1 - w}{3(1 + w)}\,\dd\log w.
+\]
+At $(t, w) = (\omega, 1 - \omega)$ in $W_2(\F_4)$, $(1-\omega)^2 + (1-\omega) = 1 - 4\omega \equiv 1 = \omega^3 \pmod 4$, and $(1 - (1-\omega)) / (3(2-\omega)) = \omega / (2 + \omega) = 3 + 2\omega \notin \Z/4\Z$.
+
+(2)~Modulo $2$, $f_E(t) = \alpha w$ with $\alpha = t^{-2}$ satisfying $\dd\alpha = 0$, so the same cosimplicial scaling as Theorem~\ref{thm:rigidity-tower}(1) (with $m = 1$) gives $\Tot(\Psi_E)$ under $\mathrm{R1\text{-}alg}$.
+
+(3)~Let $f \in \Aut_{\F_2}(S_{C_g,0})$ lift to $F \in \Aut_{\Z/4}(\widehat{S}_{C_g}/4)$ with constant $J_{\log}^{(2)}(F) = (m) \in \{1, 3\}$ (so $m$ is odd). By Theorem~\ref{thm:2m-cartier}(1) with $n = 1$, $m = 2$, the ratio $\lambda := f(t)\,w^{-m}$ lies in $(\F_2(C_{g,0})^\times)^4$, so every discrete valuation $v_Q(\lambda)$ on the smooth projective curve $C_{g,0}$ must be divisible by $4$. Because $C_{g,0}$ is the unique smooth projective curve with function field $\Frac(S_{C_g,0})$, $f$ extends uniquely to an $\F_2$-automorphism $\tilde{f} \in \Aut_{\F_2}(C_{g,0})$ permuting the $3$-point complement $\{\infty, P_0, P_1\}$. On $C_{g,0}$, the principal divisors are
+\[
+  \divr(t) \;=\; P_0 + P_1 - 2\infty, \qquad
+  \divr(w) \;=\; (2g+1) P_0 - (2g+1)\infty,
+\]
+so $\divr(f(t)) = \tilde{f}^{-1}(P_0) + \tilde{f}^{-1}(P_1) - 2\tilde{f}^{-1}(\infty)$ and $v_{P_1}(w^{-m}) = 0$. Examining the three possible values of $\tilde{f}^{-1}(\infty) \in \{\infty, P_0, P_1\}$ gives:
+\begin{itemize}[leftmargin=1.6em]
+\item if $\tilde{f}^{-1}(\infty) \in \{\infty, P_0\}$, then $v_{P_1}(f(t)) = 1$, so $v_{P_1}(\lambda) = 1 \not\equiv 0 \pmod 4$;
+\item if $\tilde{f}^{-1}(\infty) = P_1$, then $v_{P_1}(f(t)) = -2$, so $v_{P_1}(\lambda) = -2 \not\equiv 0 \pmod 4$.
+\end{itemize}
+In all three cases $4 \nmid v_{P_1}(\lambda)$, contradicting $\lambda \in (\F_2(C_{g,0})^\times)^4$.
+
+(4)~Identical to Theorem~\ref{thm:rigidity-tower}(3)--(4) with $n = 1$ and $k = 1$, using part~(3) and Lemma~\ref{lem:pointwise-const-2m} ($m = 2$).
+\end{proof}
+
+% ============================================================================
+\section{Algebraic Boundary of Frontier~(1): Un-augmented $\E_2$ Statement~B (Closed in Paper~2 v1.3)}
+\label{sec:unaug-e2}
+% ============================================================================
+
+Frontier~(1) (Open Problem~5.16 of Paper~2 v1.1.2) is \textbf{closed in Paper~2 v1.3}~\cite{Paper2} under $\mathrm{R1\text{-}alg}$ for the corrected $q$-PD object (Theorem~\texttt{thm:e2-unaug} there; the literal printed totalization was corrected, and $\mathrm{R1\text{-}alg}$ is proved there for the corrected object). This section is retained from v0.6 as the exact arity-$n$ cohomological degree boundary: it shows why degree vanishing and the shuffle product alone do not prove the un-augmented statement, i.e. why the Paper~2 v1.3 route (Mahler/$\cup_1$ product identification, $F$-semilinearity derived in the defined category, G3 closed-negative) was needed. No statement below is changed.
+
+\begin{proposition}[Arity-$n$ $\E_2$ degree obstruction and all-$m$ shuffle non-idempotence --- PROVED reduction]
+\label{prop:unaug-e2}
+Let $A = C^*(T^r; R)$ over $R = W_m(\F_{2^d})$ with $m \ge 2$ and $r \ge 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item For $\E_1$ ($A_\infty$)-augmentations $f : \Lambda_R(x_1, \dots, x_r) \to R$, every component $f_n : (A^+)^{\otimes n} \to R$ ($n \ge 1$) has cohomological degree $1 - n$ and minimum input degree $n$, hence minimum output degree $n + (1 - n) = 1 > 0$, forcing $f_n = 0$ and $\pi_0\Map_{\Alg_{\E_1}(R)}(A, R) = *$. For $\E_2$-augmentations, however, each $k$-dimensional homology class $\sigma \in H_k(\E_2(n))$ ($n \ge 2$, $0 \le k \le n - 1$) contributes a morphism component $f_{n,\sigma} : (A^+)^{\otimes n} \to R$ of cohomological degree $1 - n - k$, which reaches target degree $0$ on inputs of total degree $n + k - 1$. In particular:
+\begin{itemize}[leftmargin=1.6em]
+\item at $n = 2$, $k = 1$, the binary $\cup_1$ / Browder operation $b \in H_1(\E_2(2))$ yields $f_{2,b} : H^1(A)^{\otimes 2} \to R$ in exact output degree $1 + 1 - 2 = 0$ (even for $r = 1$);
+\item for every $n \ge 2$, the top cell $k = n - 1$ of $H_{n-1}(\E_2(n))$ has minimum output degree $n + (2 - 2n) = 2 - n \le 0$ and hits exact degree $0$ on $(A^+)^{\otimes n}$ whenever $r \ge 2$.
+\end{itemize}
+Degree vanishing alone therefore does \emph{not} force $\pi_0\Map_{\Alg_{\E_2}(R)}(A, R) = *$.
+\item On the cyclic bar complex $\HH_*(\Lambda_R(x_1, \dots, x_r))$ with the classical Hochschild shuffle product $\gamma_p \cdot_{\mathrm{sh}} \gamma_q = \binom{p+q}{p}\gamma_{p+q}$, for every $m \ge 2$ the Mahler idempotent $e_0^{(m)}$ of~\eqref{eq:e0m} satisfies $(e_0^{(m)})^2_{\mathrm{sh}} \neq e_0^{(m)}$ (its $\gamma_1$-coefficient is $-2 \not\equiv -1 \pmod{2^m}$), and every $M \in \GL_r(R)$ preserves the divided-power shuffle algebra $\Gamma_R(T_1, \dots, T_r)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)~Since $A^+$ is concentrated in cohomological degrees $[1, r]$, $(A^+)^{\otimes n}$ is concentrated in $[n, nr]$. For $\sigma \in H_k(\E_2(n))$ ($0 \le k \le n - 1$), the operadic morphism component $f_{n,\sigma}$ has cohomological degree $(1 - n) - k = 1 - n - k$, so its output on an input of total degree $D \in [n, nr]$ lies in degree $D + 1 - n - k$. Setting $D = n + k - 1$ gives degree $0$; for $n = 2, k = 1$ we have $D = 2 \in [2, 2r]$ for all $r \ge 1$, and for $k = n - 1$ we have $D = 2n - 2 \in [n, nr]$ whenever $r \ge 2$.
+(2)~Expanding $(1 - \gamma_1 + \sum_{j=2}^m (-1)^j 2^{j-1}\gamma_j)^2_{\mathrm{sh}}$ gives $1 - 2\gamma_1 + \cdots$, whose $\gamma_1$-coefficient is $-2 \not\equiv -1 \pmod{2^m}$ for all $m \ge 2$. Functoriality of the divided-power algebra $\Gamma_R$ in $R$-linear automorphisms implies that every $M \in \GL_r(R)$ induces a shuffle-algebra automorphism.
+\end{proof}
+
+% ============================================================================
+\section{Open Problems and Honest Status}
+\label{sec:open}
+% ============================================================================
+
+We summarize status after this work and Paper~2 v1.3 (item~(1) closed there; the rest explicitly \textbf{OPEN}):
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item \textbf{Un-augmented $\E_2$ Statement~B (Frontier~1): CLOSED in Paper~2 v1.3}~\cite{Paper2} under $\mathrm{R1\text{-}alg}$ for the corrected $q$-PD object. The v0.6 Routes~1a/1b are superseded: Route~1b's product identification is the Mahler/$\cup_1$ computation there ($\gamma_1^2=2\gamma_2+\gamma_1$), and G3 is closed-negative there. Remaining in this paper only: identifying this paper's $\mathrm{R1\text{-}alg}$-conditional totalization with the corrected object, not checked in v0.7.
+\item \textbf{$S^1$-equivariant $\E_\infty$-equivalence at $p = 2$ (Frontier~2):} Open in Wagner~\cite[Remark~4.2]{Wku}; Theorem~4.16 of~\cite{Wku} is the printed $\E_1$ comparison, headed ``(Nikolaus, unpublished).''
+\item \textbf{Peer-reviewed completion of $\mathrm{R1\text{-}top}$ (Frontier~3):} Completing the proof sketch of Wagner's Theorem~4.14 (the $p = 2$ extension under Assumption~$3.2(\E_1)$) and the condensed/solid $\TC^-_\blacksquare$ adelic gluing in Theorem~4.27 / Lemma~6.13~\cite{Wku} remains \textbf{OPEN}.
+\item \textbf{Homotopy-coherent $q$-deformed filtered existence at $2 \le m \le k$ ($k \ge 2$, $t \neq 0$):} Theorem~\ref{thm:intermediate-level} gives the associated-graded equivalence under $\mathrm{R1\text{-}alg}$, the strict isomorphism at $t = 0$, and the mod-$(2^k,t^2)$ failure of naive rescaling. Theorem~\ref{thm:t-order} proves the strict window: naive rescaling over $(\Z/2^m)[t]/(t^d)$ exists exactly for $d \le 2^{k-m+1}-1$ and fails over $(\Z/2^m)\llbracket t\rrbracket$. Whether a \emph{homotopy-coherent} (non-strict) equivalence in $\FilAlg_{\E_2}^{\mathrm{aug}}((\Z/2^m)\llbracket t\rrbracket)$ or $\FilAlg_{\E_\infty}((\Z/2^m)\llbracket t\rrbracket)$ exists for $2 \le m \le k$ at $t \neq 0$ remains \textbf{OPEN}.
+\item \textbf{General higher-dimensional non-rational curved classification:} Theorem~\ref{thm:elliptic-higher-genus} extends the full $\Aut_{\F_2}$ classification to the $1$-dimensional higher-genus family $C_g : w^2 + w = t^{2g+1}$ ($g \ge 1$). A complete classification for arbitrary higher-dimensional ($n \ge 2$) non-rational smooth curved $\Z_2$-schemes (such as abelian surfaces or general smooth hypersurfaces) remains \textbf{OPEN}.
+\item \textbf{All-automorphisms supremum ceiling for $n \ge 3$:} In dimension two the supremum is exact for every chart: $\sup_f m_{\mathrm{fail}}(f) = \nu_{\mathrm{nm}}(Q)+2$ (Theorem~\ref{thm:sup-general}), including the mixed charts $A_s$ ($\sup = s+2$) and perturbed monomials such as $1+Q = y+2y^2$ ($\sup = \infty$). For $n \ge 3$ the lower bound $\sup \ge \nu_{\mathrm{nm}}(Q)+2$ holds (Remark~\ref{rem:n3}); the matching ceiling remains \textbf{OPEN}.
+\end{enumerate}
+
+% ============================================================================
+\section{Computational Verification Summary}
+\label{sec:manifest}
+% ============================================================================
+
+Every proof in Sections~\ref{sec:2m-cartier}--\ref{sec:unaug-e2} is self-contained in the text above. As an optional reproducibility companion, the finite algebraic identities, multivariate $\ker(\dd) \pmod{2^m}$ checks, $m = 3$ Cartier operator identities, exact $\Z$-automorphism checks, mod-$2^m$ pointwise-to-constant and $\F_8^3$ $\sigma$-conjugacy checks, intermediate-level PD/$q$-PD $2$-adic valuations, $2^m$-adic Mahler idempotents, $W_{k+1}(\F_4)$ witnesses, Artin--Schreier atlas valuations, elliptic/higher-genus divisor and $W_2(\F_4)$ point checks, and arity-$n$ degree/shuffle audits are cross-verified by eleven standalone pure-Python-3 scripts (using only the Python standard library, writing zero files, executed via \texttt{python3 -I} from an empty temporary directory), achieving \textbf{11/11 PASS} (exit $0$) in normal mode and \textbf{11/11 FAIL} (exit $1$) under deliberate formula/parameter mutations (\texttt{--perturb}). The finite ranges in the scripts corroborate Theorems~\ref{thm:t-order} and~\ref{thm:mixed-sup}; they are not the extent of those proofs. Theorem~\ref{thm:sup-general} is corroborated by the additional script \texttt{p3\_sup\_check.py} (220 PASS in normal mode; 148 PASS / 72 FAIL under \texttt{--perturb}), described in Remark~\ref{rem:status}. Table~\ref{tab:manifest} summarizes the scope of each script.
+
+\begin{table}[ht]
+\centering
+\caption{Standalone pure-Python-3 verification scripts accompanying Paper~3 (v0.7, unchanged from v0.6).}
+\label{tab:manifest}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}l@{\;\;}p{6.0cm}@{\;\;}p{7.6cm}@{}}
+\toprule
+Result & Script & Certified algebraic / finite scope \\
+\midrule
+Thm.~\ref{thm:2m-cartier} & {\scriptsize\texttt{verify\_p3\_01\_2m\_power\_cartier.py}} & $\ker(\dd)\bmod 2^m$ ($n=1..3$, $m=1..4$); sufficiency $h^{2^m}$; $C(b\,\dd b)=\dd b$, $C^2=0$; mod-$8$ $\dd g$ expansion \\
+Thm.~\ref{thm:snk} & {\scriptsize\texttt{verify\_p3\_02\_curved\_family\_snk.py}} & $S^{(n,k)}$ ($n=2..4$, $k=1..4$): exact $\Z$-automorphism, $J_{\log}^{(m)}$ constancy, $v_{1+Y}(\lambda_1)=-2^k$, Frobenius $v_2=k+1$ \\
+Lem.~\ref{lem:pointwise-const-2m}, Thm.~\ref{thm:rigidity-tower} & {\scriptsize\texttt{verify\_p3\_03\_mod2m\_rigidity\_hierarchy.py}} & Mod-$2^m$ pointwise-to-constant check ($m=1..4$); Hopf scaling ($m_1,m_2\le 6$); $336$ $\F_8^3$ $n=3$ $\sigma$-conjugacy checks \\
+Thm.~\ref{thm:intermediate-level} & {\scriptsize\texttt{verify\_p3\_04\_intermediate\_level\_qpd.py}} & $v_2(\binom{2^k}{r}r!)\ge k$ ($k=1..5$); mod-$(2^k,t^2)$ $r=2$ obstruction vs.\ $r\ge 3$ vanishing ($k=2..5$) \\
+Thm.~\ref{thm:mahler-2m} & {\scriptsize\texttt{verify\_p3\_05\_mahler\_idempotents\_2m.py}} & $e_0^{(m)}$ $\cup_1$-idempotence ($m=2..6$); Vandermonde bialgebra mod $16$; $W_{k+1}(\F_4)$ witnesses ($k=1..4$) \\
+Thm.~\ref{thm:as-atlas} & {\scriptsize\texttt{verify\_p3\_06\_general\_as\_atlas.py}} & $10$ Artin--Schreier charts ($n=2..4$, $\nu=0..3$): $\nu(Q)=\min v_2(e_r)$, the mod-$2$ ratio power test, exact $F_Q$; the exact classification $m_{\mathrm{fail}}(Q) = \kappa(1+Q)+2 \le \nu_{\mathrm{nm}}(Q)+2$ of Thm.~\ref{thm:as-atlas}(2) including the signed constant column $c_i \equiv -2\alpha_{0,i} \pmod{2^m}$ and shifted ratio $\lambda_1$, is checked across 29 univariate and multivariate charts ($n=2..4$) by \texttt{verify\_p3\_09\_atlas\_failure\_level.py} \\
+Thm.~\ref{thm:elliptic-higher-genus} & {\scriptsize\texttt{verify\_p3\_07\_elliptic\_higher\_genus.py}} & $S_E$ ($w^2+w=t^3$): exact order-$3$ $F_E$, $24/24$ $W_2(\F_4)$ witnesses, $P=(\omega,1-\omega)$; $C_g$ ($g=1..6$) $v_{P_1}\in\{1,-2\}$ \\
+Prop.~\ref{prop:unaug-e2} & {\scriptsize\texttt{verify\_p3\_08\_unaug\_e2\_obstruction.py}} & $\E_1$ vs.\ $\E_2$ arity-$n$ degree table ($n=2..6$); shuffle non-idempotence ($m=2..6$); $\GL_r$ divided-power invariance \\
+Thm.~\ref{thm:t-order} & {\scriptsize\texttt{verify\_p3\_11\_intermediate\_t\_nonzero.py}} & Leading class and staircase for $1\le m\le k\le 4$; key lemma $g_2^2 \bmod t^2$; match with Thm.~\ref{thm:intermediate-level}(3) at $m=k$ \\
+Thm.~\ref{thm:mixed-sup} & {\scriptsize\texttt{verify\_p3\_10\_noncanonical\_automorphisms.py}} & $\kappa$, $\nu_{\mathrm{nm}}$, canonical level for $s=1..6$; mod-$8$ lift, inverse, and log-Jacobian for $s=2..5$; mod-$16$ failure of this lift; Cartier ceiling \\
+Thm.~\ref{thm:sup-general} & {\scriptsize\texttt{p3\_sup\_check.py}} & Hensel lifts, $f_Q$/$g_Q$ inverses, ceiling valuations, $\PGL_2(\F_2)$ step, root matching, $y+2y^2$ and $y\mapsto y^{-1}$ examples, Cartier criterion finite tests; 220 PASS, perturb 72 FAIL \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section*{AI Disclosure Statement}
+\label{sec:ai-disclosure}
+% ============================================================================
+
+AI research assistants were used extensively in the production of this preprint: for mathematical exploration, for algebraic and symbolic computation, for literature search and the checking of citations against primary sources, for proof checking and audits of earlier drafts, and for drafting and \LaTeX{} typesetting of the manuscript. The finite algebraic checks are also reproduced by the standalone pure-Python verification suite described above. The author reviewed the mathematical content and takes full responsibility for all statements, proofs, computations, and citations in this paper.
+
+% ============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{Baues81}
+H.~J.~Baues,
+\emph{The double bar and cobar constructions},
+Compositio Math.\ \textbf{43} (1981), 331--341.
+
+\bibitem{GV95}
+M.~Gerstenhaber and A.~A.~Voronov,
+\emph{Homotopy $G$-algebras and moduli space operad},
+Int.\ Math.\ Res.\ Not.\ (1995), no.~3, 141--153.
+
+\bibitem{Paper2}
+B.~B.~Kallman,
+\emph{Operadic Rigidity, Unnormalized Framing Dichotomies, and Higher Power Operations in Integral $q$-de Rham Cohomology at $p = 2$},
+Preprint, Zenodo, \href{https://doi.org/10.5281/zenodo.25669318}{doi:10.5281/zenodo.25669318} (v1.3, 2026; concept doi:10.5281/zenodo.25494986).
+
+\bibitem{DAGXIII}
+J.~Lurie,
+\emph{Derived Algebraic Geometry~XIII: Rational and $p$-adic Homotopy Theory},
+available at \url{https://www.math.ias.edu/~lurie/}.
+Theorem~2.6.13.
+
+\bibitem{MW}
+S.~Meyer and F.~Wagner,
+\emph{Derived $q$-Hodge complexes and refined $\mathrm{TC}^-$},
+\href{https://arxiv.org/abs/2410.23115v3}{arXiv:2410.23115v3} (3~November~2024).
+
+\bibitem{Raksit}
+A.~Raksit,
+\emph{Hochschild homology and the derived de Rham complex revisited},
+\href{https://arxiv.org/abs/2007.02576}{arXiv:2007.02576v3}.
+
+\bibitem{Wku}
+F.~Wagner,
+\emph{$q$-de Rham cohomology and topological Hochschild homology over $\mathrm{ku}$},
+\href{https://arxiv.org/abs/2510.06057}{arXiv:2510.06057v1}.
+Remark~4.2, Theorems~4.14, 4.16, and~4.27, and Lemma~6.13.
+
+\end{thebibliography}
+
+\end{document}
